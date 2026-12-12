@@ -8,12 +8,14 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Подготовить фотографии
         run: |
           mkdir -p edition
           curl --retry 2 -fLsS 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Babtu_Sv._apastalu_Petro_ir_Povilo_baznycia.jpg' -o edition/babtai.jpg
-          identify edition/babtai.jpg
+          file edition/babtai.jpg
+          pip install Pillow -q
+          python tools/plates.py
       - name: Сохранить издание в рабочей ветви
         run: |
           git config user.name "github-actions[bot]"
