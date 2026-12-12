@@ -1062,7 +1062,7 @@ html:not(.readonly) .ro-only{display:none!important}
 .folio nav a:not(.sign):not(.lookup){display:none}
 .folio{min-height:90svh;padding-inline:6vw}
 .folio-photo{width:100%;height:63%;object-position:35% 32%}
-.folio:after{background:linear-gradient(180deg,#071d19ed,rgba(8,29,25,.1) 23%,#102e28 63%)}
+.folio:after{background:linear-gradient(180deg,#071d19ed,rgba(8,29,25,.1) 20%,rgba(16,46,40,.88) 43%,#102e28 63%)}
 .folio .sign{font-size:19px;gap:6px}
 .folio .sign svg{width:28px}
 .folio .lookup{font-size:12px;padding:10px 12px}
@@ -1113,7 +1113,7 @@ html:not(.readonly) .ro-only{display:none!important}
  <div class="years" hidden role="group" aria-label="Выберите главу"></div>
  <div aria-live="polite">
  <article data-period="1699"><figure class="inkpage"><img src="img/first/1699.jpg" width="1800" height="3277" loading="lazy" decoding="async" alt="Фрагмент страницы с октябрьскими записями в метрической книге"><figcaption>Вендзягольский приход · Кадр 6</figcaption></figure>
- <div><div class="folio-label">I &nbsp; / &nbsp; Антогине</div><h2>Три имени на полях истории</h2>
+ <div><div class="folio-label">I &nbsp; / &nbsp; Антогине</div><h2>Строка о Еве</h2>
  <p>В начале строки — название деревни. Дальше, среди тесно поставленных латинских букв, можно разобрать имя Евы, её отца Петра Скиргайло и матери Ядвиги Ибяньской.</p><p>Так далеко в прошлое нам удалось проследить фамилию. А поиски своих близких мы начали с другого конца — с двух Осипов и деревни, которой никак не удавалось найти.</p>
  <a href="#firstAnc">Рассмотреть запись</a></div></article>
  <article data-period="1861"><figure class="kinprint"><div>Антон <i>и</i> Францишка</div><span>Осип <small>1861</small></span><span>Антоний <small>1862</small></span><span>Казимира <small>1863</small></span><figcaption>Антогинели · Старшие дети</figcaption></figure>
@@ -3418,9 +3418,7 @@ window.FAMILY_BIO={};
   var btn = $('tourBtn'); if (btn) btn.onclick = start;
   window.familyTour = start;
 
-  // первый визит: тур сам, когда страница отрисовалась (не мешаем, если человек пришёл по ссылке на конкретного родственника)
-  var seen = false; try { seen = !!localStorage.getItem(KEY); } catch(e) { seen = true; }
-  if (!seen && !/[?&#](p|person)=/.test(location.href) && !navigator.webdriver) setTimeout(start, 1600);
+  // Тур открывается по кнопке, чтобы не перекрывать начало истории.
 })();
 </script>
 <script>// Анонс «Лица нашего рода»: бегущие ленты с фотографиями родных + призыв дополнять древо.
