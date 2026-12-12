@@ -11,9 +11,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Проверить книгу
         run: |
-          pip install Pillow reportlab pymupdf playwright -q
-          python tools/edition.py
-          cp edition/page1.jpg edition/cover.jpg
+          pip install playwright Pillow -q
           python tools/build.py
           git diff --exit-code index.html
       - name: Проверка четырёх размеров экрана
