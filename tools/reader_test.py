@@ -48,4 +48,17 @@ with sync_playwright() as pw:
         assert not errors,errors
         print('OK',width,'all chapters, book, scan, search')
         p.close()
+    if len(sys.argv)==1:
+        p=browser.new_page(viewport=dict(width=1200,height=700),reduced_motion="reduce")
+        p.goto(url,wait_until="load")
+        p.evaluate("document.fonts.ready")
+        p.screenshot(path="edition/preview.jpg",quality=90,clip=dict(x=0,y=0,width=1200,height=630))
+        p.goto(url+'#year-1861')
+        p.locator('article[data-period="1861"]:visible').wait_for()
+        p.locator('article[data-period="1861"] .fa-go').click()
+        p.locator('#canvas .node.found[data-pid="OSA"]').wait_for(state="attached")
+        p.locator('#lineOpen').click()
+        p.locator('#pName').wait_for(state='visible')
+        assert 'Осип' in p.locator('#pName').inner_text()
+        print('OK 1861 to Osip, panel open')
     browser.close()
