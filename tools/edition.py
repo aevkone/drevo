@@ -38,7 +38,7 @@ def page(i,dark=False):
     global n,fg,sub,rule
     n=i;fg,sub,rule=(P,B,'#607770') if dark else (G,A,R)
     rect(0,0,W,H,G if dark else P);C.bookmarkPage('p'+str(n))
-    if n not in (1,26):
+    if n not in (1,28):
         line(43,657,437,657,rule)
         txt(43,679,'СКИРГАЙЛО', 'B',10,sub,gap=1.6);txt(437,679,'%02d'%i,'B',14,fg,'r')
         if i!=2:
@@ -97,7 +97,7 @@ def cover():
     C.showPage()
 cover()
 page(2);heading('СЕМЕЙНАЯ БИБЛИОТЕКА     /     2026','Содержание')
-items=[(3,'Пролог. Как его звали дома?'),(4,'I. Три буквы'),(8,'II. Деревня, которой не было'),(12,'III. Муж Элеоноры'),(15,'IV. Девятнадцатое декабря'),(17,'V. Мягкий знак'),(19,'VI. Вернулся в сентябре'),(22,'Две ветви за одним столом'),(23,'Эпилог. Когда закроют книгу'),(24,'Архив и семейные источники')]
+items=[(3,'Пролог. Как его звали дома?'),(4,'I. Три буквы'),(8,'II. Деревня, которой не было'),(12,'III. Муж Элеоноры'),(15,'IV. Девятнадцатое декабря'),(18,'V. Мягкий знак'),(20,'VI. Вернулся в сентябре'),(24,'Две ветви за одним столом'),(25,'Эпилог. Когда закроют книгу'),(26,'Архив и семейные источники')]
 for j,(num,t) in enumerate(items):
     y=154+j*41
     txt(44,y,t,'B',19,G);txt(435,y,'%02d'%num,'B',17,A,'r');line(44,y+12,436,y+12)
@@ -148,6 +148,11 @@ for i,(k,t,s,kind) in enumerate(chap,3):
         photo(path,0,129,480,239,.5,.36)
         txt(44,390,'Вандзёгала, 2009    /    Arvydas75' if kind=='nest' else 'Бобты, 2008    /    Tomas Čekanavičius','I',14,M)
         prose(s,428,z=17.6)
+    elif kind in ('kazan','kama'):
+        hh=305 if kind=='kazan' else 297
+        photo(D/(kind+'.jpg'),0,126,480,hh,.5,.13)
+        txt(44,149+hh,'Казанский кремль  ·  Старая открытка' if kind=='kazan' else 'Кама у Сарапула, 2008    /    Bernt Rostad','I',14,M)
+        prose(s,174+hh,639,z=17.5)
     elif kind=='family':
         prose(s,147,200,z=16.5);families()
     elif kind=='join':
@@ -178,7 +183,7 @@ def ref(y,title,details,url=None):
         C.linkURL(url,(40,H-y-8,439,H-y+18),relative=0,thickness=0)
     prose(details,y+22,y+70,z=15.4,c=M,lead=1.16)
     line(44,y+78,436,y+78)
-page(24);heading('ИСТОЧНИКИ     /     I','Книги приходов')
+page(26);heading('ИСТОЧНИКИ     /     I','Книги приходов')
 ep='https://www.epaveldas.lt/preview?id='
 ref(149,'Ева и два Яна','Вендзягола. Литовский государственный исторический архив (LVIA), ф. 1349, оп. 1, д. 11. Кадры 6, 46, 311. Крещения 1699 и 1718 годов, смерть ребёнка в 1720 году.',ep+'1349/1/11')
 ref(246,'Дети Элеоноры','Бобты. LVIA, ф. 1347, оп. 1, д. 15. Кадры 26, 44, 64, 85. Элеонора на чужих крестинах — кадры 14 и 46. В записях встречаются разные формы её имени.',ep+'1347/1/15')
@@ -186,7 +191,7 @@ ref(343,'Две свадьбы','Вендзягола. LVIA, ф. 1349, оп. 1, 
 ref(440,'Крещение Осипа','Бобты. LVIA, ф. 1347, оп. 1, д. 1, кадр 63, № 10. Даты рождения и крещения — 16 и 17 января 1861 года. Игнатий — д. 7, кадр 163, № 35.',ep+'1347/1/1')
 ref(537,'Поимённые списки детей','Бобты. LVIA, ф. 1347, оп. 1. Смерть Антона — д. 11, кадр 146, № 29. Смерть Францишки Мингайло — д. 14, кадр 8, № 74. Возраст в поздних записях расходится с метриками.',ep+'1347/1/14')
 C.showPage()
-page(25);heading('ИСТОЧНИКИ     /     II','Свидетельства')
+page(27);heading('ИСТОЧНИКИ     /     II','Свидетельства')
 ar='https://archive.org/details/russianempirecertificatesofconviction1903volume'
 ref(145,'Марьино и Высокая Гора','Ф. З. Лящин, краеведческие заметки о Марьине на сайте «НашиПредки». Связь между двумя Осипами в семейной схеме требует метрической записи.', 'https://nashipredki.com/member/42959')
 ref(241,'Осип Антонов и Зиновия Григорьева','«Ведомость справок о судимости», 1903. Том 1, с. 304, № 7690. Том 2, с. 286, № 17067. Уложение о наказаниях, редакция 1885 года, статьи 1554 и 1555.',ar+'1/page/n152')
@@ -195,7 +200,7 @@ ref(337,'Осип Осипович Скиргайло','ЦАМО, ф. 33, оп. 
 ref(433,'Пётр Мартьянович Масленников','ЦАМО, ф. 33, оп. 690155, д. 5626 и оп. 686196, д. 636. Сопоставление с семейной историей основано на совпадении имени, профессии, времени и места призыва.','https://pamyat-naroda.ru/heroes/person-hero77027034/')
 ref(529,'Семейное собрание','Тетрадь родословных записей, повторное свидетельство о рождении Ираиды Постниковой от 5 октября 1949 года. Воспоминания Ирины Скиргайло и журнал поисков за октябрь — декабрь 2026 года.')
 C.showPage()
-page(26,True)
+page(28,True)
 mark(240,110,1.3,B);mid(216,'Скиргайло','B',54,P)
 mid(267,'Как его звали дома?','I',26,B)
 line(163,316,317,316,B)
@@ -203,20 +208,25 @@ mid(384,'ФОТОГРАФИИ','B',11,B,2)
 for j,(cap,url) in enumerate([('Вандзёгала  ·  Arvydas75, 2009  ·  Public domain','Vandziogalos_baznycia.JPG'),('Бобты  ·  Tomas Čekanavičius, 2008  ·  Attribution','Babtu_Sv._apastalu_Petro_ir_Povilo_baznycia.jpg')]):
     y=423+j*25;mid(y,cap,'R',15,P)
     C.linkURL('https://commons.wikimedia.org/wiki/File:'+url,(45,H-y-6,435,H-y+16),relative=0,thickness=0)
-mid(479,'Wikimedia Commons. Снимки кадрированы.','I',15,P)
-mid(529,'Схемы составлены по семейному древу.','R',15,P)
-mid(551,'Факсимиле — ePaveldas и Internet Archive.','R',15,P)
+mid(473,'Казанский кремль  ·  Старая открытка  ·  Public domain','R',15,P)
+C.linkURL('https://commons.wikimedia.org/wiki/File:Kazan_blagoveshenski_kreml.jpg',(44,H-478,436,H-455),thickness=0)
+mid(498,'Approaching the Kama  ·  Bernt Rostad, 2008  ·  CC BY 2.0','R',15,P)
+C.linkURL('https://commons.wikimedia.org/wiki/File:Approaching_the_Kama.jpg',(44,H-504,363,H-482),thickness=0)
+C.linkURL('https://creativecommons.org/licenses/by/2.0/',(363,H-504,440,H-482),thickness=0)
+mid(523,'Wikimedia Commons. Снимки кадрированы.','I',15,P)
+mid(557,'Схемы составлены по семейному древу.','R',15,P)
+mid(579,'Факсимиле — ePaveldas и Internet Archive.','R',15,P)
 mid(639,'СЕМЕЙНОЕ ИЗДАНИЕ    /    2026','B',11,B,1.6)
 C.showPage();C.save()
 pdf=fitz.open(D/'Skirgailo.pdf')
-assert len(pdf)==26
+assert len(pdf)==28
 sheet=Image.new('RGB',(5*210,6*305),'#b2b1ab')
 for ix,p in enumerate(pdf):
     assert len(p.get_text())>40
     assert '\ufffd' not in p.get_text()
     pic=p.get_pixmap(matrix=fitz.Matrix(.42,.42))
     sheet.paste(Image.frombytes('RGB',(pic.width,pic.height),pic.samples),(ix%5*210,ix//5*305))
-    if ix+1 in [1,4,5,11,16,19,22,25]:
+    if ix+1 in [1,4,5,11,16,17,20,23,24,27,28]:
         p.get_pixmap(matrix=fitz.Matrix(1.25,1.25)).save(str(D/f'page{ix+1}.jpg'))
 sheet.save(D/'pages.jpg',quality=90)
 print('pages:',len(pdf),'links',sum(len(p.get_links()) for p in pdf))
