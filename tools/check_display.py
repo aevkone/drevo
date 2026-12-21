@@ -8,9 +8,10 @@ with sync_playwright() as pw:
         errors=[]
         p.on("pageerror",lambda e: errors.append(type(e).__name__))
         p.route('https://**',lambda route: route.abort())
-        p.goto(Path('index.html').resolve().as_uri())
+        p.goto(Path('tests/synthetic.html').resolve().as_uri())
         p.wait_for_selector('#canvas .node[data-pid]',timeout=8000)
         p.evaluate("document.fonts.ready")
+        p.wait_for_timeout(650)
         result=p.evaluate("""() => {
           const ids=Object.keys(FAMILY_BASE.P), nodes=document.querySelectorAll('#canvas .node[data-pid]'), rects=[], invalid=[];
           const widths=[document.documentElement.scrollWidth,innerWidth];
@@ -22,6 +23,29 @@ with sync_playwright() as pw:
           return {count:nodes.length,expected:ids.length,overlap:invalid.length,widths,view:document.querySelector('#canvas svg').viewBox.baseVal.width};
         }""")
         print(w,result,flush=True)
+        for selector in ['.opening h1','.doors','.folio nav','#facts']:
+            assert p.locator(selector).evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'), selector
+        if w in (390,1440):
+            p.set_default_timeout(6000)
+            card=p.locator('#canvas .node[data-pid="sample34"] .card').first
+            if w==390: card.tap()
+            else: card.click()
+            p.wait_for_selector('#panel.open')
+            p.locator('#pDocs a').click()
+            p.wait_for_selector('#scanView[open]')
+            p.wait_for_function('document.querySelector("#scanImg").naturalWidth>0')
+            p.locator('#scanClose').click()
+            p.locator('#showLine').click()
+            p.wait_for_selector('#lineNote:not([hidden])')
+            p.locator('#lineList').click()
+            p.wait_for_selector('#branchView[open]')
+            p.keyboard.press('Escape')
+            p.locator('#lineOpen').click()
+            p.wait_for_selector('#panel.open')
+            p.locator('#pFam .pf-link').first.click()
+            p.locator('#panelClose').click()
+            p.wait_for_selector('#panel.open',state='detached')
+            print("scan, family, line and close passed")
         assert not errors and result['count']==result['expected']
         assert result['widths'][0]<=w+1 and not result['overlap']
         if w in (390,1440):
@@ -30,7 +54,9 @@ with sync_playwright() as pw:
               for (let node of document.querySelectorAll('#canvas .node[data-pid]')){
                 const id=node.dataset.pid;
                 node.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-                if(!document.querySelector('#panel.open'))node.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+                if ((document.querySelector('#pBio .p-bio-t')?.textContent||'')!==(FAMILY_BIO[id]||'')) throw Error('Biography missing');
+                if (!!document.querySelector('#pDocs a')!==!!FAMILY_SRC[id].scan) throw Error('Attachment mismatch');
+                if (document.querySelector('.panel-box').scrollWidth>document.querySelector('.panel-box').clientWidth+2) throw Error('Panel overflow');
                 if (document.querySelector('#panel.open') && document.querySelector('#pName').textContent===FAMILY_PEOPLE[id].name) n++;
                 window.dispatchEvent(new PopStateEvent('popstate'));
               }
