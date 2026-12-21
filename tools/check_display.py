@@ -16,9 +16,10 @@ with sync_playwright() as pw:
         p.on("pageerror",lambda e: errors.append(type(e).__name__))
         p.route('https://**',lambda route: route.continue_() if urlparse(route.request.url).netloc=='aevkone.github.io' else route.abort())
         for attempt in range(10):
-            response=p.goto("https://aevkone.github.io/drevo/?check=ca8a951-v4-"+str(attempt),timeout=45000)
-            if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive') && document.querySelector('.family-three')!==null"):
+            response=p.goto("https://aevkone.github.io/drevo/?check=7b8910e-"+str(attempt),timeout=45000)
+            if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive') && document.querySelector('.prologue')!==null"):
                 break
+            p.evaluate('localStorage.clear();sessionStorage.clear()')
             time.sleep(8)
         else:
             raise RuntimeError('New publication has not reached the test location')
@@ -149,17 +150,60 @@ with sync_playwright() as pw:
     browser.close()
 
     # A cold launch with image requests failing must still paint each original miniature.
+    def check_cover(engine,name):
+        page=engine.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
+        page.goto("https://aevkone.github.io/drevo/?check=welcome-7b8910e",wait_until="domcontentloaded",timeout=45000)
+        page.wait_for_selector("#tourSkip:visible")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(450)
+        sizes=[(320,480),(360,640),(375,667),(390,844),(430,932),(440,956),(568,320),(844,390),(768,1024),(851,741),(1024,600),(1366,768),(1440,900)]
+        for welcome in [True,False]:
+            for width,height in sizes:
+                page.set_viewport_size({"width":width,"height":height})
+                page.wait_for_timeout(100)
+                result=page.evaluate("""welcome=>{
+                  const b=Array.from(document.querySelectorAll(welcome?'#tourSkip,#tourNext':'.doors a'));
+                  const valid=b.map(el=>{
+                    const r=el.getBoundingClientRect();
+                    const cover=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                    return [el.textContent,Math.round(r.bottom),r.left>=-1 && r.top>=0 && r.bottom<=innerHeight+1 && r.right<=innerWidth+1 && r.height>=43 && el.contains(cover)];
+                  });
+                  return [scrollY,valid];
+                }""",welcome)
+                print(name,'welcome' if welcome else 'cover',width,height,result,flush=True)
+                assert result[0]==0 and len(result[1])==2 and all(r[2] for r in result[1])
+            if welcome: page.locator('#tourClose').click()
+        assert page.locator('.prologue p').first.evaluate('n=>getComputedStyle(n).textAlign')=='justify'
+        assert page.evaluate("""() => {
+          const btns=[...document.querySelectorAll('.years button')];
+          return btns.map(b=>b.firstChild.textContent).join()==='1699,1861,1908,1945' &&
+            btns.every((b,i)=>!i||b.getBoundingClientRect().x>btns[i-1].getBoundingClientRect().x)
+        }""")
+        for year in ['1699','1861','1908','1945']:
+            assert page.locator('.chronicle article:not([hidden])').get_attribute('data-period')==year
+            if year!='1945': page.locator('.turns button').last.click()
+        page.evaluate('window.scrollTo(0,0)')
+        page.locator('.doors a[href="#tree"]').click()
+        page.wait_for_function("document.querySelector('#tree').getBoundingClientRect().top < 120")
+        page.evaluate('window.scrollTo(0,0)')
+        page.locator('#tourMenu').click()
+        page.locator('#tourSkip').click()
+        page.wait_for_function("document.querySelector('#tree').getBoundingClientRect().top < 120 && !document.querySelector('#page').inert")
+        print(name,"chapter order and both tree links passed",flush=True)
+        page.close()
+
     def blocked_images(engine,name):
+        check_cover(engine,name)
         for width in [390,1440]:
             page=engine.new_page(viewport={"width":width,"height":844},reduced_motion="reduce")
             page.set_default_timeout(12000)
             errors=[]
             page.on("pageerror",lambda e: errors.append(str(e)))
             page.route("**/img/**",lambda r: r.abort())
-            page.goto("https://aevkone.github.io/drevo/?check=cold661643c",wait_until="domcontentloaded",timeout=45000)
+            page.goto("https://aevkone.github.io/drevo/?check=cold7b8910e",wait_until="domcontentloaded",timeout=45000)
             page.locator("#tourClose").click()
             page.wait_for_function('document.querySelectorAll("img[data-quick]").length===8 && Array.from(document.querySelectorAll("img[data-quick]")).every(a=>a.complete&&a.naturalWidth>150)')
-            for year in ['1908','1861','1699','1945']:
+            for year in ['1699','1861','1908','1945']:
                 page.locator(".years button",has_text=year).click()
                 img=page.locator('article:not([hidden]) .doc-detail img')
                 assert img.is_visible() and img.evaluate("a=>a.naturalWidth>150 && a.src.startsWith('data:image/')")
