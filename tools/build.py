@@ -115,6 +115,8 @@ def build():
     html = html[:a] + first_section() + html[html.index('<!--/FIRST-->', a):]
     vals = {'FAMILY_BASE': base_for_page(), 'FAMILY_ENTRIES': load('entries.json', []),
             'FAMILY_SRC': load('src.json', {}), 'FAMILY_BIO': load('bio.json', {})}
+    from public_view import edition
+    vals['FAMILY_SRC'] = edition(vals['FAMILY_BASE'], vals['FAMILY_SRC'], vals['FAMILY_BIO'], load('first.json'), ROOT)
     for var in VARS:
         a, b = locate(html, var)
         html = html[:a] + json.dumps(vals[var], ensure_ascii=False) + html[b:]
@@ -137,7 +139,7 @@ def extract():
     html = PAGE.read_bytes().decode('utf-8')
     DATA.mkdir(exist_ok=True)
     for var, name in VARS.items():
-        if var == 'FAMILY_BASE':
+        if var in ('FAMILY_BASE', 'FAMILY_SRC'):
             continue  # base.json хранит больше, чем страница (подписи tag), его не перезаписываем
         a, b = locate(html, var)
         (DATA / name).write_text(json.dumps(json.loads(html[a:b]), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
