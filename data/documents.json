@@ -7,5 +7,14 @@
   ],
   "scan": "img/first/1699.jpg",
   "caption": "Крещение Евы · 8 октября 1699 года"
+ },
+ {
+  "people": [
+   "OSA",
+   "ANT",
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1861.jpg",
+  "caption": "Крещение Осипа · Бобты, 17 января 1861 года · Запись № 10"
  }
 ]

@@ -109,6 +109,22 @@ def first_section():
         '<button type="button" class="fa-go" data-line="%s">Показать на древе</button>' % e(f['line']) if f.get('line') else '')
 
 
+def check_public_page(html):
+    """Stop a rebuild if research notes or non-local document links return."""
+    from html import unescape
+    plain = unescape(html)
+    if re.search(r'где\s+искали|что\s+запросить\s+дальше|(?:id|href)\s*=\s*["\x27]#?archive\b|'
+                 r'geneteka|epaveldas|familysearch|pamyat-naroda|podvignaroda|obd-memorial|'
+                 r'archive\.org|nashipredki|litviny\.net|архив(?:а|е|ы|ов)?\b|'
+                 r'\b(?:LVIA|РГИА|ГАРТ|РГАДА|ЦАМО|ГАТО|ГАСО|ГА РФ|НИАБ|РГБ|АВАК|SGKP)\b|'
+                 r'\b(?:фонд|ф\.|опись|оп\.)\s*№?\s*\d|<a\b[^>]*\bhref\s*=\s*["\x27]?\s*(?:https?:)?//',
+                 plain, re.I):
+        raise ValueError('Check for research details or an external link in the public page')
+    for path in re.findall(r'<a class="doc-open[^"]*" href="([^"]+)"', html):
+        if not re.fullmatch(r'img/(first|documents)/[\w-]+\.(jpg|webp|png)', path) or not (ROOT/path).is_file():
+            raise ValueError('Missing or invalid chronicle scan')
+
+
 def build():
     html = PAGE.read_bytes().decode('utf-8')
     a = html.index('<!--FIRST-->') + len('<!--FIRST-->')
@@ -131,6 +147,7 @@ def build():
                   '<b id="fGens">%d</b> <span id="fGensWord">%s</span>' % (gens, gw), html, count=1)
     html = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content="[^"]*?)\d+ человека?, \d+ поколени[а-я]+',
                   lambda m: '%s%d %s, %d %s' % (m.group(1), people, pw, gens, gw), html)
+    check_public_page(html)
     PAGE.write_bytes(html.encode('utf-8'))
     print('index.html собран: %d %s, %d %s' % (people, pw, gens, gw))
 

@@ -124,8 +124,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .lens .tree *{animation:none!important}
 .lens .tree path,.mm-in .tree path{stroke-dashoffset:0!important}
 .other ul,.next{margin:12px 0 0;padding-left:20px;display:grid;gap:6px;max-width:80ch}
-.arch{display:grid;gap:14px}
-.arch>p{max-width:75ch;color:var(--muted)}
 .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--rule)}
 table{border-collapse:collapse;width:100%;font-size:1rem}
 table td{font-variant-numeric:lining-nums tabular-nums}
@@ -160,10 +158,10 @@ footer{color:var(--muted);font-size:1rem;border-top:1px solid var(--gold);paddin
 .progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:0 50%;z-index:30}
 
 /* Справочные разделы — тише основных */
-.other,.arch,.privacy-sec{box-shadow:none;background:transparent;border-color:var(--rule)}
-.other::before,.other::after,.arch::before,.arch::after,.privacy-sec::before,.privacy-sec::after{display:none}
-.other h2,.arch h2,.privacy-sec h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
-.arch>p,.privacy,.other ul{color:var(--ink)}
+.other,.privacy-sec{box-shadow:none;background:transparent;border-color:var(--rule)}
+.other::before,.other::after,.privacy-sec::before,.privacy-sec::after{display:none}
+.other h2,.privacy-sec h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.privacy,.other ul{color:var(--ink)}
 @media (max-width:640px){
  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
  .tbl thead{display:none}
@@ -403,13 +401,13 @@ html,body{overflow-x:clip}
 .tree-sec .bar{justify-content:center;text-align:center}
 .tree-sec .bar .block-head{flex:0 1 auto}
 .ctl{justify-content:center}
-.byline,.arch-legend,.arch-more-p,.legend,.all-fams{text-align:center;justify-content:center}
-.arch>p,.privacy,.other ul,.next,.contrib,.disclaimer,footer,.fam-sec .disclaimer,.wide-note{max-width:none;width:100%;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;justify-self:stretch}
+.byline,.legend,.all-fams{text-align:center;justify-content:center}
+.privacy,.other ul,.next,.contrib,.disclaimer,footer,.fam-sec .disclaimer,.wide-note{max-width:none;width:100%;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;justify-self:stretch}
 .privacy li,.other li,.next li,.contrib p{text-align:justify}
-.arch-legend,.byline{text-align:center}
+.byline{text-align:center}
 .add-cta{justify-content:center;text-align:center}
 /* на узком экране выравнивание по ширине даёт дыры между словами — там текст по левому краю, но тоже на всю ширину */
-@media (max-width:640px){.arch>p,.privacy,.other ul,.next,.contrib,.disclaimer,footer,.fam-sec .disclaimer,.wide-note,.privacy li,.other li,.next li,.contrib p{text-align:left}}
+@media (max-width:640px){.privacy,.other ul,.next,.contrib,.disclaimer,footer,.fam-sec .disclaimer,.wide-note,.privacy li,.other li,.next li,.contrib p{text-align:left}}
 /* «Во весь экран»: мини-карта всегда у нижнего края экрана (на телефоне схема выше экрана) */
 .tree-sec.tree-full .minimap{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:61}
 .tree-sec.tree-full .mem-note{display:none}
@@ -879,14 +877,6 @@ body,input,textarea,select,button,.tree text{font-variant-numeric:lining-nums}
 .p-conf-t{color:var(--muted);font-size:.95rem}
 .src-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.95rem;line-height:1.45}
 .src-list a,.tbl a{color:var(--accent)}
-.src-arch{justify-self:start;font:inherit;color:var(--accent);background:none;border:0;border-bottom:1px solid var(--gold);padding:4px 0;cursor:pointer}
-.arch-p{display:block;margin-top:6px;font:inherit;font-size:.9rem;color:var(--accent);background:none;border:0;border-bottom:1px solid var(--gold);padding:2px 0;cursor:pointer}
-.arch-legend{color:var(--muted);font-size:.95rem}
-.arch tr.more{display:none}
-.arch.arch-all tr.more{display:table-row}
-.arch-more{font:inherit;color:var(--accent);background:var(--card);border:1.5px solid var(--gold);padding:10px 18px;min-height:46px;cursor:pointer}
-@keyframes archHl{from{background:#f6e3a8}to{background:transparent}}
-.arch-hl td{animation:archHl 2.4s ease-out}
 .src-fields{margin:6px 0 10px;border:1px solid var(--gold);padding:8px 12px;background:var(--card)}
 .src-fields summary{cursor:pointer;color:var(--accent);min-height:40px;display:flex;align-items:center;gap:6px}
 .src-fields .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -939,7 +929,7 @@ body.cin-open{overflow:hidden}
 /* выбранный человек линии — золотая рамка; кнопка «Открыть карточку» в строке линии (31.10.2026) */
 .tree.has-line .node.found .card{stroke:var(--gold);stroke-width:11}
 .tree-sec .line-open{display:inline-flex;align-items:center;border-radius:999px;min-height:42px;padding:0 16px;background:var(--card);color:var(--accent);border:1.5px solid var(--accent);font-family:var(--sc);letter-spacing:.03em}
-/* длинные ссылки и шифры в источниках переносятся, а не обрезаются (31.10.2026) */
+
 .src-list,.src-list li,.src-list a,.panel .entry,.panel .entry a{overflow-wrap:anywhere;word-break:break-word}
 /* страница человека: компактно, удобно с телефона (31.10.2026) */
 .p-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding-right:48px}
@@ -1027,21 +1017,26 @@ html:not(.readonly) .ro-only{display:none!important}
 .years,.turns{justify-content:space-between;border-bottom:1px solid var(--rule)}
 .years button{font:600 clamp(21px,2.6vw,36px)/1 var(--serif);flex:1}
 .years button[aria-pressed=true]{color:var(--accent);box-shadow:0 2px var(--accent)}
-.chronicle article{display:grid;align-items:center;grid-template-columns:1fr 1.08fr;gap:6%;margin:42px 0}
+.chronicle article{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:6%;margin:42px 0}
 .chronicle .folio-label,.chronicle article a{color:var(--accent)}
 .chronicle h2{font:600 clamp(34px,4.2vw,58px)/1.02 var(--serif);margin:16px 0;text-wrap:balance}
 .chronicle article p{font:400 18px/1.65 Georgia,serif;margin:1em 0;max-width:54ch}
 .chronicle article a,.turns button{font:600 15px/1.4 var(--sans);text-underline-offset:5px}
 .chronicle article a{display:inline-block;padding-block:10px}
-.chronicle figure{margin:0;background:var(--pine);color:var(--silk);position:relative;text-align:center;min-height:410px;display:grid;align-content:center;padding:11%;border:1px solid #b5975d;outline:1px solid #d6b88388;outline-offset:-12px}
-.chronicle figcaption{font-size:10px;color:var(--brass);margin-top:28px}
-.chronicle .inkpage{padding:0;min-height:0;display:block;background:transparent;outline:0;border:0}
-.inkpage img{width:100%;height:clamp(300px,32vw,470px);object-fit:cover;object-position:50% 91%;filter:sepia(.45);box-shadow:0 12px 26px #24160323}
-.inkpage figcaption{color:var(--muted);margin:12px 0}
-.leafquote blockquote,.kinprint div{font:italic 400 clamp(26px,3vw,42px)/1.17 var(--serif);margin:0;text-wrap:balance}
-.kinprint div{border-bottom:1px solid #d6b88399;padding-bottom:20px;margin-bottom:16px}
-.kinprint span{display:flex;align-items:baseline;justify-content:space-between;font-size:24px}
-.kinprint small{color:var(--brass)}
+.chronicle .inkpage{min-width:0;margin:0;text-align:center}
+.chronicle .inkpage .doc-open{display:block;width:100%;padding:0;text-decoration:none;cursor:zoom-in}
+.doc-detail{display:block;position:relative;overflow:hidden;aspect-ratio:1.16;background:#f4efe4;box-shadow:0 10px 24px #24160323;outline:1px solid #8e734b70;outline-offset:-1px}
+.doc-detail img{position:absolute;width:100%;max-width:none;height:auto;left:0;top:50%;transform:translateY(-76%)}
+[data-period="1861"] .doc-detail img{width:142%;left:-17%;transform:translateY(-53%)}
+[data-period="1861"] .doc-detail::after{content:"";position:absolute;inset:40.8% 7% 38.8% 22%;border:1.5px solid #882e17;box-shadow:0 0 0 100vmax #24190526;pointer-events:none}
+.inkpage small{display:block;font:400 12px/1.5 var(--sans);text-transform:none;letter-spacing:0;margin-top:3px}
+.chronicle article .compare-doc{margin-left:14px}
+@media(max-width:620px){.chronicle article .compare-doc{display:block;width:fit-content;margin:6px 0 0}}
+[data-period="1908"] .doc-detail img{width:114%;left:-1%;transform:translateY(-52%)}
+[data-period="1945"] .doc-detail img{transform:translateY(-46%)}
+.doc-open:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.chronicle .doc-action{display:inline-block;margin-top:16px;border-bottom:1px solid currentColor;font-size:14px}
+.chronicle .inkpage figcaption{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:8px auto 0;max-width:52ch;text-wrap:balance}
 .turns{border:0;border-top:1px solid var(--rule);padding-top:14px;font:14px var(--sans);gap:14px}
 .turns button:first-child{font-size:24px;width:50px}
 .turns button:disabled{opacity:.35}
@@ -1081,10 +1076,7 @@ html:not(.readonly) .ro-only{display:none!important}
 .colophon a{font-size:10px;text-align:right}
 .chronicle article{grid-template-columns:1fr;gap:25px;margin:26px 0}
 .chronicle article p{font-size:17px}
-.chronicle figure{padding:32px;min-height:230px}
-.inkpage img{height:170px;object-position:50% 82%}
-.kinprint span{font-size:20px}
-.chronicle figcaption{margin-top:15px}
+.doc-detail{aspect-ratio:1.42}
 .turns button{font-size:13px}
 .years{gap:4px}
 #page .first-anc{gap:20px}
@@ -1128,6 +1120,47 @@ html:not(.readonly) .ro-only{display:none!important}
  #page .hero #facts>span{padding-inline:1.9vw}
 }
 }
+.folio #tourMenu{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:10px 0;min-height:44px}
+#tourMenu span{display:none}
+@media(max-width:980px){
+ .folio #tourMenu{width:44px;flex-shrink:0;display:grid;place-items:center;padding:0}
+ #tourMenu span{display:inline-grid;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;place-items:center;font-size:16px}
+ #tourMenu b{display:none}
+}
+@media(max-width:380px){.folio .sign svg{display:none}.folio .sign{font-size:17px}.folio .lookup{padding-inline:8px}}
+#tourMenu b{font-weight:inherit}
+.panel-box .p-doc img[src$="bobty-1861.jpg"]{object-position:center 55%}
+html.touring,html.touring body{overflow:hidden;scroll-behavior:auto}
+.touring .reveal,.touring #tree .tree .node{opacity:1!important;transition:none!important;animation:none!important;transform:none!important}
+.touring .panel,.touring .panel-box,.touring .panel-back,.touring .scroller{transition:none!important;scroll-behavior:auto}
+.touring .panel{align-items:flex-start}
+.touring .panel-box{height:100dvh;max-height:100dvh}
+.touring .p-nav{position:static}
+.touring .scanv[open]{position:fixed;inset:6px 0 auto;z-index:50;margin:0 auto;height:var(--tour-space);max-height:100dvh}
+.touring .scanv .sv-hint,.touring .scanv .br-head{display:none}
+.touring .sv-body{min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.touring .tour-card{font:400 17px/1.45 Georgia,serif;width:min(416px,100vw - 24px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain}
+.tour-card.down{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom))}
+.tour-card.down.in{animation:none}
+.tour-close{position:absolute;top:5px;right:5px;width:44px;height:44px;cursor:pointer;font:30px/1 Georgia,serif;color:var(--ink);border:0;background:none}
+.tour-card .tour-step{font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.09em;padding-right:32px;color:var(--muted)}
+.tour-card h3{font:600 30px/1.06 var(--serif);margin:10px 16px 10px 0}
+.tour-card .tour-btns{font:600 15px var(--sans)}
+.tour-card [hidden]{display:none}
+.tour-card .tour-next{min-width:105px}
+.tour-hole{transition:none}
+@media(max-width:430px),(max-height:570px){
+ .touring .tour-card{font-size:16px;padding:14px 16px;line-height:1.35}
+ .tour-card h3{font-size:25px;margin:6px 20px 8px 0}
+ .tour-card .tour-btns{font-size:14px}
+ .tour-card p{margin-bottom:10px}
+}
+@media(max-height:520px){
+ .tour-card.down{width:calc(100vw - 24px);padding:10px 14px;max-height:60dvh}
+ .tour-card.down .tour-dots,.tour-card.down .tour-step{display:none}
+ .tour-card.down h3{margin:0 40px 4px 0;font-size:21px}
+ .tour-card.down p{font-size:14px;margin:2px 32px 5px 0}
+}
 </style></head>
 <body>
 
@@ -1136,7 +1169,7 @@ html:not(.readonly) .ro-only{display:none!important}
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="folio" id="cover">
  <img class="folio-photo" src="img/nest.jpg" alt="Костёл Святой Троицы в Вандзёгале, снимок 2009 года" width="800" height="532" fetchpriority="high">
- <nav aria-label="Семейный архив"><a href="#cover" class="sign"><svg width="37" height="42" viewBox="0 0 42 46" fill="none" stroke="#e0bf83" aria-hidden="true"><path d="M21 39V10M10 41q11-5 22 0M21 33Q4 29 5 17Q5 9 21 3Q37 9 37 17Q38 29 21 33ZM21 27L10 17m11 10 11-10M21 20l-7-8m7 8 7-8"/></svg>Семейный архив</a><a href="#chronicle">История</a><a href="#memories">Воспоминания</a><a href="#tree">Древо</a><a href="#finder" class="lookup">Найти родных</a></nav>
+ <nav aria-label="Летопись семьи"><a href="#cover" class="sign"><svg width="37" height="42" viewBox="0 0 42 46" fill="none" stroke="#e0bf83" aria-hidden="true"><path d="M21 39V10M10 41q11-5 22 0M21 33Q4 29 5 17Q5 9 21 3Q37 9 37 17Q38 29 21 33ZM21 27L10 17m11 10 11-10M21 20l-7-8m7 8 7-8"/></svg>Летопись семьи</a><a href="#chronicle">История</a><a href="#memories">Воспоминания</a><a href="#tree">Древо</a><button id="tourMenu" type="button" aria-label="Экскурсия по сайту"><span aria-hidden="true">?</span><b>Экскурсия</b></button><a href="#finder" class="lookup">Найти родных</a></nav>
  <div class="opening"><div class="folio-label">Антогине &nbsp; / &nbsp; 8 октября 1699 года</div>
  <h1><span>Сайт генеалогического древа семьи</span> Скиргайло</h1>
  <p>В тот день крестили девочку. Рядом с именами Петра и Ядвиги в книге появилось ещё одно имя, всего в три буквы. Ева.</p>
@@ -1146,16 +1179,16 @@ html:not(.readonly) .ro-only{display:none!important}
 <section class="chronicle" id="chronicle" aria-label="История в четырёх главах">
  <div class="years" hidden role="group" aria-label="Выберите главу"></div>
  <div aria-live="polite">
- <article data-period="1699"><figure class="inkpage"><img src="img/first/1699.jpg" width="1800" height="3277" loading="lazy" decoding="async" alt="Фрагмент страницы с октябрьскими записями в метрической книге"><figcaption>Метрическая книга · Октябрь 1699</figcaption></figure>
+ <article data-period="1699"><figure class="inkpage"><a class="doc-open" href="img/first/1699.jpg" aria-label="Рассмотреть документ. Крещение Евы Скиргайло · 8 октября 1699 года"><span class="doc-detail"><img src="img/first/1699.jpg" loading="lazy" decoding="async" alt="Крещение Евы Скиргайло · 8 октября 1699 года"></span><span class="doc-action">Рассмотреть документ ↗</span></a><figcaption>Крещение Евы Скиргайло · 8 октября 1699 года</figcaption></figure>
  <div><div class="folio-label">I &nbsp; / &nbsp; Антогине</div><h2>Строка о Еве</h2>
  <p>В начале строки — название деревни. Дальше, среди тесно поставленных латинских букв, можно разобрать имя Евы, её отца Петра Скиргайло и матери Ядвиги Ибяньской.</p><p>Это самая ранняя запись о фамилии в нашей истории. Между семьёй Евы и следующими поколениями ещё есть пробелы. А к этой странице нас привёл рассказ о двух Осипах и деревне, которую мы долго не могли найти.</p>
  <a href="#firstAnc">Рассмотреть запись</a></div></article>
- <article data-period="1861"><figure class="kinprint"><div>Антон <i>и</i> Францишка</div><span>Осип <small>1861</small></span><span>Антоний <small>1862</small></span><span>Казимира <small>1863</small></span><figcaption>Антогинели · Старшие дети</figcaption></figure>
- <div><div class="folio-label">II &nbsp; / &nbsp; Бобты</div><h2>Как прочесть название деревни</h2><p>В печатной ведомости мы прочли «Антошнели». В расшифровке стояло «Авгошноли». А в записи о крещении сына Антона и Францишки стояло ещё одно название — Антогинели.</p><p>Осип родился 16 января 1861 года, а на следующий день его крестили в Бобтах. Через год в семье родился Антоний, ещё через год — Казимира.</p><button class="fa-go" data-line="OSA">К семье Осипа</button></div></article>
- <article data-period="1908"><figure class="leafquote"><blockquote>«Последний управляющий барским имением — Скиргайло Осип Антонович».</blockquote><figcaption>Фёдор Лящин · О Марьине</figcaption></figure>
- <div><div class="folio-label">III &nbsp; / &nbsp; Высокая Гора</div><h2>Два Осипа</h2><p>К барскому дому у Марьина, вспоминали старожилы, возили воду со Студёного ключа. Здесь краевед и назвал управляющего. Был ли он тем самым мальчиком из Антогинелей? Документа, который соединил бы эти две биографии, мы пока не нашли.</p><p>В военных документах младшего Осипа село записано без мягкого знака — Марино. Он родился там в 1908 году. Война вошла и в историю другой ветви семьи. О ней нам рассказала Ирина.</p><button class="fa-go" data-line="OSO">Осип Осипович на древе</button></div></article>
- <article data-period="1945"><figure class="leafquote"><blockquote>«Дедушка очень хорошо учился, стихи запоминал быстро, и его отправили учиться на шофёра».</blockquote><figcaption>Из воспоминаний Ирины</figcaption></figure>
- <div><div class="folio-label">IV &nbsp; / &nbsp; Прикамье</div><h2>Домой в сентябре</h2><p>Победу праздновали в мае. А Пётр Мартьянович Масленников, по рассказу внучки, вернулся только в сентябре. В Китрюме он стал бригадиром. Там же встретил Екатерину.</p><p>Годы спустя их внучка Ирина и внук Осипа Валерий стали семьёй. Их дочь Валерия собрала имена родных на одной схеме. Теперь рядом с именами, которые помнили дома, на ней можно найти и три имени с октябрьской страницы 1699 года.</p><a href="#memories">Читать воспоминания</a></div></article>
+ <article data-period="1861"><figure class="inkpage"><a class="doc-open" href="img/documents/bobty-1861.jpg" aria-label="Рассмотреть документ. Бобты · Крещение Осипа Скиргайло · 17 января 1861 года · Запись № 10"><span class="doc-detail"><img src="img/documents/bobty-1861.jpg" loading="lazy" decoding="async" alt="Бобты · Крещение Осипа Скиргайло · 17 января 1861 года · Запись № 10"></span><span class="doc-action">Рассмотреть документ ↗</span></a><figcaption>Бобты · Крещение Осипа Скиргайло · 17 января 1861 года · Запись № 10<small>Копия для некоммерческого использования</small></figcaption></figure>
+ <div><div class="folio-label">II &nbsp; / &nbsp; Бобты</div><h2>Как прочесть название деревни</h2><p>В третьей строке на развороте, под номером 10, записан Осип. В двух соседних графах стоят числа 16 и 17. 16 января 1861 года он родился, а на следующий день его крестили в Бобтах. Справа, за сгибом, названы родители — Антон и Францишка Скиргайло. Чуть ниже можно разобрать название деревни — Антогинели.</p><p>Год спустя у супругов родился Антоний, ещё через год — Казимира.</p><p>В печатной ведомости 1903 года мы встретили знакомое имя — «Скиргайло, Осипъ Антоновъ». Там деревня записана как «Антошнели». Возраст в ведомости расходится с датой рождения в метрической книге, и мы пока не знаем, один ли это человек.</p><button class="fa-go" data-line="OSA">К семье Осипа</button><a class="doc-open compare-doc" href="img/documents/register-1903.jpg" data-title="Печатная ведомость 1903 года · Запись № 7690, правая колонка">Сравнить с записью № 7690</a></div></article>
+ <article data-period="1908"><figure class="inkpage"><a class="doc-open" href="img/documents/marino-1913.jpg" aria-label="Рассмотреть документ. Земский журнал 1913 года · Хутор Петровское при Марьине"><span class="doc-detail"><img src="img/documents/marino-1913.jpg" loading="lazy" decoding="async" alt="Земский журнал 1913 года · Хутор Петровское при Марьине"></span><span class="doc-action">Рассмотреть документ ↗</span></a><figcaption>Земский журнал 1913 года · Хутор Петровское при Марьине</figcaption></figure>
+ <div><div class="folio-label">III &nbsp; / &nbsp; Высокая Гора</div><h2>Два Осипа</h2><p>В 1908 году в Марьине родился Осип Осипович Скиргайло. В его военных документах село записали без мягкого знака — Марино. А в земском журнале пять лет спустя читаем о хуторе Петровском при Марьине, принадлежавшем Куприяновым.</p><p>Старожилы помнили, как к барскому дому на Высокой Горе возили воду со Студёного ключа. «Последний управляющий барским имением — Скиргайло Осип Антонович», — писал краевед Фёдор Лящин.</p><p>Был ли управляющий тем самым мальчиком из Антогинелей? В земском журнале его имя не названо. Связать две биографии по этому листу нельзя.</p><button class="fa-go" data-line="OSO">Осип Осипович на древе</button></div></article>
+ <article data-period="1945"><figure class="inkpage"><a class="doc-open" href="img/documents/june-1945.jpg" aria-label="Рассмотреть документ. Закон о демобилизации · 23 июня 1945 года"><span class="doc-detail"><img src="img/documents/june-1945.jpg" loading="lazy" decoding="async" alt="Закон о демобилизации · 23 июня 1945 года"></span><span class="doc-action">Рассмотреть документ ↗</span></a><figcaption>Закон о демобилизации · 23 июня 1945 года</figcaption></figure>
+ <div><div class="folio-label">IV &nbsp; / &nbsp; Прикамье</div><h2>Домой в сентябре</h2><p>«Дедушка очень хорошо учился, стихи запоминал быстро, и его отправили учиться на шофёра», — вспоминала Ирина о Петре Мартьяновиче Масленникове.</p><p>Победу праздновали в мае. В июне вышел закон о демобилизации. По закону первую очередь демобилизации предстояло завершить во второй половине 1945 года. А месяц возвращения Петра сохранила в памяти семья — сентябрь.</p><p>В Китрюме Пётр стал бригадиром и встретил Екатерину. Годы спустя их внучка Ирина и внук Осипа Валерий стали семьёй. Их дочь Валерия собрала на одном древе имена родных. Теперь среди них есть и три имени с октябрьской страницы 1699 года.</p><a href="#memories">Читать воспоминания</a></div></article>
  </div><div class="turns" hidden><button type="button" aria-label="Предыдущая глава">←</button><span></span><button type="button"></button></div>
 </section>
 <script>
@@ -1193,7 +1226,7 @@ html:not(.readonly) .ro-only{display:none!important}
 </section><!--/FIRST-->
 <div class="hero"><h2>Семья в поколениях</h2><p class="facts" id="facts"><span><b id="fPeople">159</b> <span id="fPeopleWord">человек</span></span><span><b id="fGens">12</b> <span id="fGensWord">поколений</span></span><span><b>1699</b> <span>первая запись</span></span></p>
   <nav class="hero-shields" style="--n2:5" aria-label="Знаки фамилий рода"><a class="hs" href="#fam-k" style="--i:0" title="Скиргайло — к гербу и людям рода" aria-label="Скиргайло"><svg class="emblem e-k1" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#a3262a"/><g class="charge"><g transform="rotate(-30 60 74)"><rect x="56" y="30" width="8" height="90" rx="3" fill="var(--gold)"/><path d="M64,34 C82,30 96,40 98,60 C90,54 78,54 64,60 Z" fill="#eef0ee" stroke="#9aa3a8" stroke-width="1.2"/></g></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-ich" style="--i:1" title="Чирковы — к гербу и людям рода" aria-label="Чирковы"><svg class="emblem e-iч" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#1f5560"/><g class="charge"><path d="M30,84 Q34,62 56,62 Q62,46 76,48 Q88,50 86,60 L96,62 L86,66 Q84,74 76,76 Q78,94 56,96 Q36,96 30,84 Z" fill="#eef0ee"/><circle cx="78" cy="56" r="2.6" fill="#1f5560"/><path d="M24,108 q12,-8 24,0 t24,0 t24,0" stroke="var(--gold)" stroke-width="4" fill="none"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-s" style="--i:2" title="Старчиковы — к гербу и людям рода" aria-label="Старчиковы"><svg class="emblem e-sс" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#2b3f73"/><g class="charge"><path d="M60,30 V118" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/><path d="M60,32 Q80,32 80,48 Q80,60 68,58" stroke="var(--gold)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M38.0,37.0 L39.5,42.3 L44.4,39.6 L41.7,44.5 L47.0,46.0 L41.7,47.5 L44.4,52.4 L39.5,49.7 L38.0,55.0 L36.5,49.7 L31.6,52.4 L34.3,47.5 L29.0,46.0 L34.3,44.5 L31.6,39.6 L36.5,42.3 Z" fill="#eef0ee"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-m" style="--i:3" title="Масленниковы — к гербу и людям рода" aria-label="Масленниковы"><svg class="emblem e-mм" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#8a5a14"/><g class="charge"><path d="M48,48 H72 V56 Q86,64 84,86 Q82,108 60,108 Q38,108 36,86 Q34,64 48,56 Z" fill="var(--gold)"/><path d="M84,70 Q98,72 94,88 Q90,96 82,94" stroke="var(--gold)" stroke-width="5" fill="none"/><path d="M50,74 Q60,70 70,74" stroke="#7a4a12" stroke-width="3" fill="none"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-r" style="--i:4" title="Постниковы — к гербу и людям рода" aria-label="Постниковы"><svg class="emblem e-rб" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#5b2a6e"/><g class="charge"><text x="60" y="96" text-anchor="middle" font-size="62" font-family="serif" fill="var(--gold)">Б</text></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-klp" style="--i:5" title="Липкевичи — к гербу и людям рода" aria-label="Липкевичи"><svg class="emblem e-kл" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#2f6b3a"/><g class="charge"><path d="M60,104 C30,96 24,62 40,44 C50,34 60,40 60,48 C60,40 70,34 80,44 C96,62 90,96 60,104 Z" fill="#eef0ee"/><path d="M60,48 V112 M60,70 L46,60 M60,84 L76,72 M60,94 L46,86" stroke="#2f6b3a" stroke-width="2.4" fill="none"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-l" style="--i:6" title="Басовы — к гербу и людям рода" aria-label="Басовы"><svg class="emblem e-lб" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#6e2a3a"/><g class="charge"><path d="M60,34 Q42,36 40,64 L36,92 H84 L80,64 Q78,36 60,34 Z" fill="var(--gold)"/><rect x="32" y="92" width="56" height="8" rx="3" fill="var(--gold)"/><circle cx="60" cy="108" r="6" fill="#eef0ee"/><path d="M60,24 V34" stroke="var(--gold)" stroke-width="5"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-ipo" style="--i:7" title="Пономаревы — к гербу и людям рода" aria-label="Пономаревы"><svg class="emblem e-iп" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#3f5a2a"/><g class="charge"><rect x="52" y="56" width="16" height="50" rx="2" fill="#eef0ee"/><path d="M60,30 C52,42 54,50 60,54 C66,50 68,42 60,30 Z" fill="var(--gold)"/><path d="M40,108 H80" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-lgr" style="--i:8" title="Громовы — к гербу и людям рода" aria-label="Громовы"><svg class="emblem e-lг" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#2c4a6e"/><g class="charge"><path d="M66,26 L40,74 H58 L48,118 L82,62 H64 L76,26 Z" fill="var(--gold)"/></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a><a class="hs" href="#fam-iok" style="--i:9" title="Окмаловы — к гербу и людям рода" aria-label="Окмаловы"><svg class="emblem e-iо" viewBox="0 0 120 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="sh-field" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="#7a5a1f"/><g class="charge"><text x="60" y="96" text-anchor="middle" font-size="62" font-family="serif" fill="#eef0ee">О</text></g><path class="sh-edge" pathLength="1" d="M6,6 H114 V70 Q114,122 60,140 Q6,122 6,70 Z" fill="none"/></svg></a></nav>
-  <p class="tour-start"><button type="button" id="tourBtn" class="tour-btn"><span aria-hidden="true">?</span>Как пользоваться сайтом — короткий тур</button></p>
+  <p class="tour-start"><button type="button" id="tourBtn" class="tour-btn"><span aria-hidden="true">?</span>Повторить экскурсию по сайту</button></p>
 </div>
 
 <main id="main">
@@ -1281,7 +1314,7 @@ html:not(.readonly) .ro-only{display:none!important}
 <section class="block reveal nest-sec" id="nest">
   <div class="block-head"><span class="block-no" aria-hidden="true"></span><h2>Места, где жили Скиргайло</h2></div>
   <figure class="nest-fig"><img src="img/nest.jpg" decoding="async" alt="Деревянный костёл Святой Троицы в Вандзёгале" loading="lazy" width="800" height="532">
-  <figcaption>Костёл Святой Троицы в Вандзёгале (Wędziagoła), построен в 1830 г. Здесь крестили, венчали и отпевали Скиргайло. Фото: Arvydas75, 2009, Wikimedia Commons, общественное достояние — <a href="https://commons.wikimedia.org/wiki/File:Vandziogalos_baznycia.JPG">источник</a>.</figcaption></figure>
+  <figcaption>Костёл Святой Троицы в Вандзёгале (Wędziagoła), построен в 1830 г. Здесь крестили, венчали и отпевали Скиргайло. Фото: Arvydas75, 2009, общественное достояние.</figcaption></figure>
   <p>На карте к северу от Каунаса ищите Вандзёгалу. В старых записях её называли Вендзяголой. Рядом с ней в истории Скиргайло встречаются Антогине, Прейшагола и Савечаны.</p>
   <p>Именно в Антогине в октябре 1699 года мы впервые встречаем семью Евы. В следующем столетии рядом с именами Скиргайло всё чаще появляются названия соседних селений. В Савечанах в декабре 1814 года у Антония и Богумилы родились близнецы Анджей и Анеля.</p>
   <p>Семейное предание относит историю Прейшаголы к 1559 году. Подтверждения этой даты у нас нет. Рассказ о семье мы начинаем со строки о Еве, которую можно прочесть на сохранившейся странице.</p>
@@ -1363,7 +1396,7 @@ html:not(.readonly) .ro-only{display:none!important}
 </div>
 <script>window.FAMILY_BASE={"geom": {"U": 392, "W": 352, "H": 180, "ROW": 340, "X0": 330, "Y0": 150}, "P": {"OSA": [6, 9, "k", ["Скиргайло", "Осип Антонович", "16.01.1861 – после 1914", "род. в Антогинелях"]], "OSO": [7, 4, "k", ["Скиргайло", "Осип (Иосиф) Осипович", "1908 – после 1944", "род. с. Марино · сержант, «За отвагу» ×2"]], "TAO": [8, 8.796, "k", ["Скиргайло", "Тамара Осиповна", "1945 –", "д-р пед. наук · Казань"]], "VLO": [8, 7.796, "k", ["Скиргайло", "Владимир Осипович", "", ""]], "ANO": [8, 9.796, "k", ["Скиргайло", "Анатолий Осипович", "", "д. Кильдуразы"]], "VAV": [9, 9.115, "k", ["Скиргайло", "Валерий Владимирович", "1968 –", "родился в Буинске"]], "ISV": [9, 10.115, "s", ["Скиргайло (Старчикова)", "Ирина Витальевна", "1970 –", ""]], "AVT": [10, 8.692, "k", ["Чиркова (Скиргайло)", "Валерия Валерьевна", "1992 –", "составительница родословной"]], "ICS": [10, 9.692, "i", ["Чирков", "Иван Сергеевич", "1988 –", ""]], "LIC": [11, 8.968, "k", ["Чирков", "Лев Иванович", "2018 –", ""]], "ANT": [5, 6.938, "k", ["Скиргайло", "Антон (Антоний Эдвард)", "16.10.1834 – 12.02.1900", "крестьянин · д. Антогинели"]], "ANA": [6, 14, "k", ["Липкевич (Скиргайло)", "Анна Антоновна", "упом. 1916", "Москва · родство не установлено"]], "SNL": [6, 15, "i", ["Липкевич", "Шимон Никодимович", "упом. 1916", "дворянин Ковенской губ."]], "MSL": [7, 8, "k", ["Липкевич", "Михаил Шимонович", "02.06.1916 –", "род. в Москве, католик"]], "IGO": [7, 3, "k", ["Скиргайло", "Игнатий (Ипатий) Осипович", "1896 или 1906 – после 1942", "Чита · родство не установлено"]], "ALA": [5, 19.938, "k", ["Скиргайло", "Александр Антонович", "29.11.1821 – 26.04.1909", "дворянин · Савечаны"]], "VST": [8, 14.796, "s", ["Старчиков", "Виталий Александрович", "1945 –", "род. д. Соколовка, Удмуртия"]], "NPM": [8, 15.796, "m", ["Масленникова", "Нина Петровна", "1948 –", "род. в д. Ошья (Ашья) · медик"]], "PMM": [7, 17, "m", ["Масленников", "Пётр Мартьянович", "1904 или 1905 – июнь 1982", "шофёр · дошёл до Берлина · похоронен в Соколовке"]], "EBF": [7, 18, "r", ["Постникова", "Екатерина Александровна", "1915 – 10.07.2015", "род. в Первоуральске · работала в типографии"]], "ANS": [6, 22, "r", ["", "Анастасия", "? – 1928", "мать Екатерины? (по Валерии В.)"]], "MPB": [8, 6.796, "l", ["Басова", "Мария Михайловна", "1937 –", ""]], "SVV": [9, 8.115, "k", ["Скиргайло", "Светлана Владимировна", "", ""]], "ASV": [9, 14.516, "s", ["Старчиков", "Александр Витальевич", "1986 –", ""]], "PYU": [8, 16.796, "i", ["Пономарев", "Юрий Петрович", "", "2-й муж Нины Петровны"]], "IYP": [9, 15.516, "m", ["Пономарев", "Иван Юрьевич", "1976 –", ""]], "IRO": [9, 16.516, "i", ["Окмалова", "Ирина Рифовна", "", "жена Ивана Юрьевича"]], "MIP": [10, 15.262, "m", ["Пономарев", "Михаил Иванович", "", ""]], "UIP": [10, 16.262, "m", ["Пономарева", "Ульяна Ивановна", "", ""]], "OBS": [9, 7.115, "l", ["Басов", "Олег", "", "сын Марии Михайловны"]], "ABS": [9, 6.115, "l", ["Басов", "Александр", "", "сын Марии Михайловны"]], "TGR": [9, 3.115, "l", ["Громова", "Татьяна", "", "дочь Марии Михайловны"]], "AGR": [9, 4.115, "l", ["Громов", "Александр", "", "сын Марии Михайловны"]], "MGR": [9, 5.115, "l", ["Громова", "Маргарита", "", "дочь Марии Михайловны"]], "HBS": [8, 5.796, "i", ["Басов", "имя не известно", "", "муж Марии Михайловны"]], "HGR": [8, 4.796, "i", ["Громов", "имя не известно", "", "муж Марии Михайловны"]], "TSK": [3, 13.509, "k", ["Скиргайло", "Томаш", "крещ. 19.12.1752 – 22.04.1824", "брак 11.01.1784 · Савечаны, Прейшагола"]], "TCH": [3, 12.509, "i", ["Скиргайло (Хрщонович)", "Теофила (Богумила)", "ок. 1750 – 23.07.1818?", "1-м браком Кирклевская"]], "AAS": [4, 15.355, "k", ["Скиргайло", "Антоний Андрей", "14.11.1784 –", "шляхтич · Савечаны"]], "BOF": [4, 14.355, "i", ["Скиргайло (Офман)", "Богумила", "", "брак 25.01.1814"]], "ADS": [5, 14.938, "k", ["Скиргайло", "Анджей Дамазий", "10.12.1814 –", "близнец Анели"]], "ANL": [5, 11.938, "k", ["Скиргайло", "Анеля", "10.12.1814 –", "близнец Анджея"]], "BGS": [5, 13.938, "k", ["Медекша (Скиргайло)", "Богумила", "ок. 1819 –", "брак 1843 со Ст. Медекшей"]], "ATS": [5, 15.938, "k", ["Скиргайло", "Антонина", "1825 –", ""]], "FAS": [5, 16.938, "k", ["Скиргайло", "Феликс Антоний", "09.05.1827 –", "Савечаны"]], "FRS": [5, 18.938, "k", ["Скиргайло", "Франциск", "1829 –", ""]], "LDS": [5, 10.938, "k", ["Скиргайло", "Людвик", "01.08.1831 –", "Савечаны · браки 1853, 1873"]], "AGN": [5, 20.938, "i", ["Скиргайло (Ганусовская)", "Анеля", "ок. 1827 – 18.06.1906", "брак 1848"]], "AGL": [5, 9.938, "i", ["Скиргайло (Ганусовская)", "Антонина", "", "брак 1853"]], "JSK": [1, 7.182, "k", ["Скиргайло", "Ян", "упом. 1714–1718", "шляхтич · Антогине"]], "KSZ": [1, 8.182, "i", ["Скиргайло (Шатыньская)", "Катажина", "упом. 1714–1725", ""]], "JS2": [2, 9.833, "k", ["Скиргайло", "Ян", "упом. 1750–1752", "муж Ружи · Антогине"]], "RSG": [2, 8.833, "i", ["Скиргайло (Сунгайло)", "Ружа", "упом. 1750–1752", ""]], "MSK": [2, 6.833, "k", ["Скиргайло", "Мацей", "крещ. 1714 – 09.04.1725", ""]], "RSK": [2, 5.833, "k", ["Скиргайло", "Розалия", "крещ. 1716", ""]], "DAS": [3, 7.526, "k", ["Скиргайло", "Давид Адам", "крещ. 13.12.1750", "брак 16.01.1786, Бобты"]], "JSM": [2, 7.833, "k", ["Скиргайло", "Ян", "крещ. 04.06.1718 – 20.07.1720", "Антогине"]], "AKI": [3, 11.509, "i", ["Кирклевский", "Антоний", "", "1-й муж Теофилы, брак 1778"]], "PUR": [3, 6.526, "i", ["Скиргайло (Урняж)", "Петронеля", "", "брак 16.01.1786"]], "VDS": [4, 4.212, "k", ["Скиргайло", "Виктория", "крещ. 21.12.1786", "дочь Давида"]], "VCS": [4, 5.212, "k", ["Скиргайло", "Винценты", "крещ. 03.07.1788", "сын Давида"]], "JDS": [4, 6.212, "k", ["Скиргайло", "Ян", "крещ. 06.04.1795 – 24.04.1795", "сын Давида"]], "OMS": [4, 11.355, "k", ["Скиргайло", "Онуфрий Матеуш", "12.09.1788 –", "Савечаны"]], "VKS": [4, 12.355, "k", ["Скиргайло", "Виктория Катажина", "крещ. 20.12.1792", "Савечаны"]], "KMS": [4, 13.355, "k", ["Скиргайло", "Казимир Мацей", "крещ. 02.1794", "Савечаны"]], "PSK": [0, 6.263, "k", ["Скиргайло", "Пётр", "упом. 1699", "шляхтич · Антогине"]], "JIB": [0, 7.263, "i", ["Скиргайло (Ибяньская)", "Ядвига", "упом. 1699", ""]], "ESK": [1, 6.182, "k", ["Скиргайло", "Ева", "крещ. 08.10.1699", "Антогине"]], "AHN": [4, 19.13, "i", ["Ганусовский", "Антоний", "", "отец Анели"]], "THN": [4, 20.13, "i", ["Ганусовская", "Тереса", "", "мать Анели"]], "SES": [5, 17.938, "k", ["Скиргайло", "Саломея Эмилиана", "крещ. 19.09.1823", "Савечаны"]], "SMD": [5, 12.938, "i", ["Медекша", "Станислав", "", "муж Богумилы, брак 1843"]], "FMD": [6, 16, "k", ["Медекша", "Феликс", "крещ. 22.11.1843", "Савечаны"]], "KKU": [6, 20, "m", ["Кустов", "Кирилл", "", "родной отец Петра"]], "MMA": [5, 22.938, "m", ["Масленников", "Мартьян", "", "отчим матери Петра · усыновил Петра"]], "AGK": [7, 12, "m", ["", "Оксинья", "", "сестра Петра · раскулачена, выслана"]], "AG2": [7, 13, "m", ["", "Катерина", "", "сестра Петра · раскулачена, выслана"]], "ELN": [6, 32, "r", ["Постникова", "Елена Ивановна", "? – ок. 1928", "мать Екатерины и Ираиды"]], "ALB": [6, 31, "r", ["Постников", "Александр Яковлевич", "", "отец Екатерины и Ираиды"]], "HPN": [6, 33, "i", ["Панов", "имя не известно", "", "2-й муж Елены"]], "RAI": [7, 28, "r", ["Бирюкова (Постникова)", "Ираида (Раисия) Александровна", "27.02.1904 – 25.11.1952", "сестра Екатерины · воспитала её"]], "MPN": [7, 33, "r", ["Панов", "Михаил", "", "брат Екатерины · жил в Первоуральске"]], "MRA": [8, 28.066, "r", ["Бирюков", "Михаил Васильевич", "01.10.1930 – 27.07.1980", "сын Ираиды · Первоуральск"]], "IKR": [7, 19, "i", ["Кротиков", "Иван Петрович", "29.10.1913 – 11.1942", "первый муж Екатерины"]], "VSL": [7, 20, "i", ["", "Василий", "", "2-й муж Екатерины"]], "GIK": [8, 20.796, "r", ["Кротикова", "Галина Ивановна", "1940 –", "род. в Первоуральске?"]], "LVS": [8, 21.796, "r", ["", "Людмила Васильевна (Карповна)", "14.08.1944 – 2025?", "род. в Первоуральске · переехала в Китрюм"]], "FPT": [5, 7.938, "i", ["Скиргайло (Петрусевич)", "Францишка", "02.12.1840 – 17.11.1914", "2-м браком Мингайло"]], "AN2": [6, 10, "k", ["Скиргайло", "Антоний", "13.06.1862 – 26.12.1862", "брат Осипа"]], "KZA": [6, 11, "k", ["Скиргайло", "Казимира", "16.11.1863 – после 1914", "сестра Осипа · Антогинели"]], "KZE": [4, 7.212, "k", ["Скиргайло", "Казимир (Пётр?)", "? – до 1866", "шляхтич, затем крестьянин · Антогине"]], "ELS": [4, 8.212, "i", ["Скиргайло (Синкевич)", "Элеонора (Леонора Эльжбета)", "ок. 1806 – 09.01.1866", "вдова · Антогинели"]], "AMK": [5, 4.938, "k", ["Скиргайло", "Анна Магдалена", "25.12.1829 –", "жена Феликса Янковского · брак 1857"]], "PUK": [5, 2.938, "k", ["Скиргайло", "Паулина Урсула", "25.05.1832 –", "жена Августина Урбановича · 7 детей"]], "MMK": [5, 5.938, "k", ["Скиргайло", "Матеуш Михал", "21.09.1837 –", "крещ. Бобты · Антогине"]], "IGA": [6, 12, "k", ["Скиргайло", "Игнатий Антонович", "1874 – до 1937", "брат Осипа · Антогинели"]], "AVS": [7, 9, "s", ["Старчиков", "Александр Васильевич", "? – ок. 1957", "ранен на Финской · умер в Камбарке"]], "DFS": [7, 10, "s", ["Старчикова (Антропова)", "Домна Фёдоровна", "27.12.1916 –", "колхозница · вышла замуж в 15 лет"]], "RAS": [8, 10.796, "s", ["Старчикова", "Римма Александровна", "", "старшая дочь"]], "VAS": [8, 11.796, "s", ["Старчикова", "Валентина Александровна", "", ""]], "EAS": [8, 12.796, "s", ["Старчикова", "Евгения Александровна", "", ""]], "AN3": [8, 13.796, "s", ["Старчиков", "Анатолий Александрович", "", "младший сын"]], "MPM": [6, 21, "m", ["", "имя не известно", "", "мать Петра · падчерица Мартьяна"]], "EPK": [7, 16, "i", ["Панькова", "Екатерина", "", "1-я жена Петра Мартьяновича"]], "FPM": [8, 17.796, "m", ["Масленникова", "Фетинья Петровна", "", "дочь Петра от 1-го брака"]], "PPM": [8, 18.796, "m", ["Масленникова", "Прасковья Петровна", "", "дочь Петра от 1-го брака"]], "APM": [8, 19.796, "m", ["Масленникова", "Анна Петровна", "1933 –", "живёт в д. Китрюм"]], "PKP": [7, 11, "i", ["Пономарева", "Прасковья Михайловна", "", "мать Юрия Петровича"]], "VBN": [7, 29, "i", ["Бирюков", "Василий Николаевич", "1900 – 1957", "муж Ираиды · Первоуральск"]], "NVK": [8, 29.066, "r", ["Крылова (Бирюкова)", "Нина Васильевна", "29.11.1932 – 14.06.1980", "жена Михаила Бирюкова"]], "EP1": [7, 30, "r", ["Постникова", "Екатерина Александровна", "ок. 1900 – 02.10.1902", "умерла от коклюша"]], "NAP": [7, 31, "r", ["Постников", "Николай Александрович", "28.07.1902 –", "брат Ираиды и Екатерины"]], "AAP": [7, 32, "r", ["Постникова", "Анастасия Александровна", "15.12.1909 –", "сестра Ираиды и Екатерины"]], "YDP": [5, 27.817, "r", ["Постников", "Яков Димитриевич", "17.10.1837 – после 1893", "крестьянин Шайтанского завода"]], "ETP": [5, 28.817, "r", ["Постникова (Голенцова?)", "Екатерина Терентьевна", "ок. 1837 –", "из д. Починской Билимбаевского з-да"]], "AYP": [6, 25, "r", ["Постникова", "Анастасия Яковлевна", "27.10.1859 –", "крестница Димитрия Сергиевича"]], "PYP": [6, 26, "r", ["Постникова", "Параскева Яковлевна", "17.09.1861 – 03.11.1864", "умерла от скарлатины"]], "OYP": [6, 27, "r", ["Постникова", "Ольга Яковлевна", "05.07.1864 –", "† 27.12.1883?"]], "AKP": [6, 28, "r", ["Постникова", "Акилина Яковлевна", "05.04.1867 –", "крёстная Николая (1902)"]], "MYP": [6, 29, "r", ["Постников", "Михаил Яковлевич", "ок. 1874 – 30.09.1876", "умер от скарлатины"]], "AUR": [5, 1.938, "i", ["Урбанович", "Августин", "ок. 1828 –", "дворянин · брак 19.02.1850"]], "MKI": [5, 8.938, "i", ["Мингайло", "Казимир Иосифович", "– после 1914", "2-й муж Францишки"]], "JGD": [6, 13, "i", ["Скиргайло (Гайлевич)", "Юзефа", "ок. 1871 – 04.02.1937", "жена Игнатия · Антогинели"]], "BSK": [7, 6, "k", ["Скиргайло", "Болеслав", "03.08.1904 –", "сын Игнатия · Антогинели"]], "MSK2": [7, 7, "k", ["Скиргайло", "Мечислав", "04.04.1909 –", "сын Игнатия · Антогинели"]], "KOK": [6, 30, "r", ["Постникова?", "«коконька»", "", "сестра Александра · была в монастыре, лечила"]], "FSA": [6, 17, "s", ["Антропов", "Фёдор Степанович", "", "отец Домны"]], "MKO": [6, 18, "s", ["Антропова (Копотева)", "Мария", "", "мать Домны"]], "ASA": [6, 19, "s", ["Антропов", "Анатолий Степанович", "20.11.1915 – 08.01.1994", "полный кавалер ордена Славы · Сарапул"]], "SAN": [5, 21.938, "s", ["Антропов", "Степан", "", "имя — по отчеству сыновей"]], "LMB": [9, 27.774, "r", ["Дрозд (Бирюкова)", "Любовь Михайловна", "23.10.1953 – 06.04.1999", "дочь Михаила и Нины"]], "IMB": [9, 28.774, "r", ["Миркушина (Бирюкова)", "Ирина Михайловна", "1958 –", "дочь Михаила и Нины"]], "NZK": [7, 14, "m", ["", "Назар", "", "брат Петра · раскулачен, выслан"]], "NFK": [7, 15, "m", ["", "Нефёд", "", "брат Петра · раскулачен, выслан"]], "DSP": [4, 26.914, "r", ["Постников", "Димитрий Сергиевич", "ок. 1809 – 16.11.1889", "крестьянин, мастеровой Шайтанского з-да"]], "EDP": [4, 27.914, "r", ["Постникова", "Евдокия Дионисиевна", "ок. 1811 – 01.1843", "вдова Черногубова(?)"]], "SDP": [5, 26.817, "r", ["Постников", "Стефан Димитриевич", "22.10.1839 – 09.1916", "брат Якова · Шайтанский з-д"]], "PVK": [6, 23, "i", ["Кротиков", "Пётр Васильевич", "", "крестьянин Шайтанского з-да"]], "EPZ": [6, 24, "i", ["Кротикова", "Евдокия Порфирьевна", "", "мать Ивана"]], "PPK": [7, 21, "i", ["Кротиков", "Павел Петрович", "10.03.1903 –", "брат Ивана · крёстный Ивана (1913)?"]], "NPK": [7, 22, "i", ["Кротиков", "Николай Петрович", "08.05.1906 –", "брат Ивана"]], "OPK": [7, 23, "i", ["Кротикова", "Ольга Петровна", "27.06.1907 –", "сестра Ивана"]], "ZPK": [7, 24, "i", ["Кротикова", "Зоя Петровна", "09.11.1909 –", "сестра Ивана"]], "SPK": [7, 25, "i", ["Кротиков", "Стефан Петрович", "ок. 09.1918 – 1919", "брат Ивана, умер младенцем"]], "FGN": [7, 5, "i", ["Скиргайло (Ганнусаускайте)", "Фелициана", "ок. 1909 –", "жена Болеслава · брак 1935"]], "VPK": [7, 26, "i", ["Кротиков", "Василий Петрович", "20.03.1901 –", "брат Ивана"]], "TPK": [7, 27, "i", ["Кротикова", "Таисия Петровна", "27.09.1904 –", "сестра Ивана"]], "VNK": [5, 23.938, "i", ["Кротиков", "Василий Никитич", "", "крестьянин Шайтанского з-да"]], "ANE": [5, 24.938, "i", ["Кротикова", "Анна Ефремовна", "", "жена Василия Никитича"]], "FJK": [5, 3.938, "i", ["Янковский", "Феликс", "ок. 1825 –", "дворянин · брак 1857"]], "UMM": [6, 0, "i", ["Урбанович", "Маврикий Матеуш", "14.09.1851 –", "Антогине"]], "UAN": [6, 1, "i", ["Урбанович", "Анна", "25.07.1853 –", "Антогине"]], "UAT": [6, 2, "i", ["Урбанович", "Антоний", "14.04.1855 –", "Антогине"]], "UZO": [6, 3, "i", ["Урбанович", "Зофья", "30.08.1857 –", "Антогине"]], "URI": [6, 4, "i", ["Урбанович", "Ипполит", "31.07.1861 – 10.03.1865", "Антогине"]], "UPA": [6, 5, "i", ["Урбанович", "Павлина", "29.08.1863 – 05.03.1865", "Антогине"]], "UAL": [6, 6, "i", ["Урбанович", "Альбина", "01.03.1866 –", "Антогине"]], "JMI": [6, 7, "i", ["Янковская", "Михалина", "18.09.1858 –", "Антогине"]], "JTE": [6, 8, "i", ["Янковская", "Текля", "22.09.1860 –", "Антогине"]]}, "C": [["PSK", "JIB", ["ESK"], ""], ["PSK", "JIB", ["JSK"], "prob"], ["JSK", "KSZ", ["MSK", "RSK", "JSM"], ""], ["JSK", "KSZ", ["JS2"], "prob"], ["JS2", "RSG", ["DAS"], ""], ["JS2", "RSG", ["TSK"], "prob"], ["TSK", "TCH", ["AAS"], ""], ["AAS", "BOF", ["ADS", "ANL", "BGS", "ALA", "ATS", "FAS", "FRS", "LDS", "SES"], ""], ["ANT", "FPT", ["OSA", "AN2", "KZA", "IGA"], ""], ["ANT", "FPT", ["ANA"], "prob"], ["OSA", null, ["OSO"], "prob"], ["OSO", null, ["TAO", "VLO"], ""], ["OSO", null, ["ANO"], "prob"], ["VLO", "MPB", ["VAV", "SVV"], ""], ["VAV", "ISV", ["AVT"], ""], ["AVT", "ICS", ["LIC"], "ex"], ["ANA", "SNL", ["MSL"], ""], ["OSA", null, ["IGO"], "prob"], ["VST", "NPM", ["ISV", "ASV"], ""], ["PMM", "EBF", ["NPM"], ""], ["ANS", null, ["EBF"], "prob"], ["NPM", "PYU", ["IYP"], ""], ["IYP", "IRO", ["MIP", "UIP"], ""], ["MPB", "HBS", ["OBS", "ABS"], ""], ["MPB", "HGR", ["TGR", "AGR", "MGR"], "over"], ["ALA", "AGN", [], ""], ["LDS", "AGL", [], ""], ["TCH", "AKI", [], "ex"], ["PUR", "DAS", ["VDS", "VCS", "JDS"], ""], ["TSK", "TCH", ["OMS", "VKS", "KMS"], ""], ["AHN", "THN", ["AGN"], ""], ["BGS", "SMD", ["FMD"], ""], ["KKU", "MPM", ["AGK", "AG2", "NFK", "NZK", "PMM"], ""], ["ALB", "ELN", ["EP1", "NAP", "RAI", "AAP", "EBF", "MPN"], ""], ["ELN", "HPN", [], ""], ["RAI", "VBN", ["MRA"], ""], ["EBF", "IKR", ["GIK"], ""], ["EBF", "VSL", ["LVS"], "over"], ["KZE", "ELS", ["AMK", "PUK", "ANT", "MMK"], ""], ["DAS", null, ["KZE"], "prob"], ["AVS", "DFS", ["RAS", "VAS", "VST", "EAS", "AN3"], ""], ["MMA", null, ["MPM"], "prob"], ["PMM", "EPK", ["FPM", "PPM", "APM"], "ex"], ["PKP", null, ["PYU"], ""], ["YDP", "ETP", ["AYP", "PYP", "OYP", "AKP", "MYP"], ""], ["YDP", "ETP", ["ALB", "KOK"], "prob"], ["PUK", "AUR", ["UMM", "UAN", "UAT", "UZO", "URI", "UPA", "UAL"], ""], ["FPT", "MKI", [], ""], ["IGA", "JGD", ["BSK", "MSK2"], ""], ["FSA", "MKO", ["DFS"], ""], ["SAN", null, ["FSA", "ASA"], ""], ["MRA", "NVK", ["LMB", "IMB"], ""], ["DSP", "EDP", ["YDP", "SDP"], ""], ["PVK", "EPZ", ["PPK", "IKR", "NPK", "OPK", "ZPK", "SPK", "VPK", "TPK"], "prob"], ["BSK", "FGN", [], ""], ["VNK", "ANE", ["PVK"], "prob"], ["AMK", "FJK", ["JMI", "JTE"], ""]], "sib": {"w": 600, "h": 372, "list": []}, "grp": {}, "wl": {"EBF VSL": "2-й брак, развод"}, "tag": {}, "br": {"OSA": "k", "OSO": "k", "TAO": "k", "VLO": "k", "ANO": "k", "VAV": "k", "ISV": "s", "AVT": "k", "LIC": "k", "ANT": "k", "ANA": "k", "MSL": "k", "IGO": "k", "ALA": "k", "VST": "s", "NPM": "m", "PMM": "m", "EBF": "r", "ANS": "r", "MPB": "l", "SVV": "k", "ASV": "s", "IYP": "m", "MIP": "m", "UIP": "m", "OBS": "l", "ABS": "l", "TGR": "l", "AGR": "l", "MGR": "l", "TSK": "k", "AAS": "k", "ADS": "k", "ANL": "k", "BGS": "k", "ATS": "k", "FAS": "k", "FRS": "k", "LDS": "k", "JSK": "k", "JS2": "k", "MSK": "k", "RSK": "k", "DAS": "k", "JSM": "k", "VDS": "k", "VCS": "k", "JDS": "k", "OMS": "k", "VKS": "k", "KMS": "k", "PSK": "k", "ESK": "k", "SES": "k", "FMD": "k", "KKU": "m", "MMA": "m", "AGK": "m", "AG2": "m", "ELN": "r", "ALB": "r", "RAI": "r", "MPN": "r", "MRA": "r", "GIK": "r", "LVS": "r", "AN2": "k", "KZA": "k", "KZE": "k", "AMK": "k", "PUK": "k", "MMK": "k", "IGA": "k", "AVS": "s", "DFS": "s", "RAS": "s", "VAS": "s", "EAS": "s", "AN3": "s", "MPM": "m", "FPM": "m", "PPM": "m", "APM": "m", "NVK": "r", "EP1": "r", "NAP": "r", "AAP": "r", "YDP": "r", "ETP": "r", "AYP": "r", "PYP": "r", "OYP": "r", "AKP": "r", "MYP": "r", "BSK": "k", "MSK2": "k", "KOK": "r", "FSA": "s", "MKO": "s", "ASA": "s", "SAN": "s", "LMB": "r", "IMB": "r", "NZK": "m", "NFK": "m", "DSP": "r", "EDP": "r", "SDP": "r"}, "brs": {"k": ["Скиргайло", "#7a1f2b", "#e0939c"], "s": ["Старчиковы", "#23365c", "#9db3df"], "m": ["Масленниковы", "#2e5a43", "#8fc7a9"], "r": ["Постниковы", "#3a3f44", "#c3c8cc"], "l": ["Басовы", "#6e530f", "#e2c47a"]}, "low": []};
 window.FAMILY_ENTRIES=[{"id": "1793476800000-irina0", "created": 1793476800000, "kind": "story", "author": "Ирина Витальевна Скиргайло (Старчикова)", "person": "NPM", "personName": "", "relation": "", "name": "", "dates": "", "place": "", "occupation": "", "text": "Мама, Нина Петровна, родилась в Ашье в 1948 году, окончила Сарапульское медицинское училище. Работала медиком в Соколовке в Удмуртии, потом в Пермской области, в Китрюме."}, {"id": "1793476800001-irina1", "created": 1793476800001, "kind": "story", "author": "Ирина Витальевна Скиргайло (Старчикова)", "person": "PMM", "personName": "", "relation": "", "name": "", "dates": "", "place": "", "occupation": "", "text": "Дедушка, Пётр Мартьянович Масленников. Его усыновил неродной ему человек, Мартьян, потому что полюбил его. Когда раскулачивали, Мартьян успел всё продать, и маленького дедушку в Сибирь не сослали. Родной отец — Кирилл Кустов, так что на самом деле он Кириллович. У него были сёстры, одна вроде Аграфена — их как кулаков сослали в Сибирь, две сестры там и жили. Дедушка очень хорошо учился, стихи запоминал быстро, и его отправили учиться на шофёра. Шофёром ушёл на войну в 41-м, дошёл до Берлина, имеет медали, вернулся только в сентябре 45-го. Официально родился в 1905-м, на самом деле 18 октября 1904 года — почему-то год убавили. После войны был бригадиром в Китрюме, стал ходить к бабушке, ушёл от своей семьи — там было три дочери — и женился на бабушке."}, {"id": "1793476800002-irina2", "created": 1793476800002, "kind": "story", "author": "Ирина Витальевна Скиргайло (Старчикова)", "person": "EBF", "personName": "", "relation": "", "name": "", "dates": "", "place": "", "occupation": "", "text": "Бабушка, Екатерина Александровна, официально родилась 7 декабря 1915 года, а на самом деле вроде 13 ноября — как приехал священник, так и записали. Родилась в Первоуральске Свердловской области. Работала в типографии, видимо в войну; говорят, даже в тюрьме сидела, но всегда об этом молчала. Фамилию меняла несколько раз. Её вывезли в телеге под рогожей в Пермскую область, в деревню Китрюм, чтобы не посадили. Замуж выходила три раза. Первый — Иван Кротиков, погиб в 41-м в госпитале в Виннице; от него тётя Галя, Галина Ивановна, — её бабушка оставила в Первоуральске. Второй — Василий, от него тётя Люда; он был вроде нынешнего бизнесмена, спекулянт, перепродавал вещи, его много раз сажали. Бабушка с ним развелась и уехала в Китрюм — там жила его родная сестра, тётка тёти Люды. В Китрюме бригадиром был Пётр Мартьянович — он и стал третьим мужем. Сестра у бабушки — Раисия (не Раиса), её сын Михаил."}, {"id": "1793476800003-irina3", "created": 1793476800003, "kind": "story", "author": "Ирина Витальевна Скиргайло (Старчикова)", "person": "ELN", "personName": "", "relation": "", "name": "", "dates": "", "place": "", "occupation": "", "text": "Мама у бабушки была Елена — очень высокая, говорят, красивая. Они были бедные, и её выдали замуж за богатого: за неё соль отдали, как выкуп. Детей было много, выжил только Михаил. Потом Елена вышла замуж второй раз, и дедушка Миша, на что-то рассердившись, взял фамилию того отчима — Панов."}];
-window.FAMILY_SRC={"OSA": {"conf": "doc", "label": "Метрическая книга"}, "OSO": {"conf": "doc", "label": "Наградные документы"}, "TAO": {"conf": "fam", "label": ""}, "VLO": {"conf": "fam", "label": ""}, "ANO": {"conf": "prob", "label": ""}, "VAV": {"conf": "fam", "label": ""}, "ISV": {"conf": "fam", "label": ""}, "AVT": {"conf": "fam", "label": ""}, "ICS": {"conf": "fam", "label": ""}, "LIC": {"conf": "fam", "label": ""}, "ANT": {"conf": "doc", "label": "Метрическая книга"}, "ANA": {"conf": "prob", "label": "Метрическая книга"}, "SNL": {"conf": "fam", "label": "Метрическая книга"}, "MSL": {"conf": "ind", "label": "Метрическая книга"}, "IGO": {"conf": "prob", "label": ""}, "ALA": {"conf": "doc", "label": "Метрическая книга"}, "VST": {"conf": "fam", "label": ""}, "NPM": {"conf": "fam", "label": ""}, "PMM": {"conf": "fam", "label": ""}, "EBF": {"conf": "fam", "label": ""}, "ANS": {"conf": "prob", "label": ""}, "MPB": {"conf": "fam", "label": ""}, "SVV": {"conf": "fam", "label": ""}, "ASV": {"conf": "fam", "label": ""}, "PYU": {"conf": "fam", "label": ""}, "IYP": {"conf": "fam", "label": ""}, "IRO": {"conf": "prob", "label": ""}, "MIP": {"conf": "prob", "label": ""}, "UIP": {"conf": "prob", "label": ""}, "OBS": {"conf": "fam", "label": ""}, "ABS": {"conf": "fam", "label": ""}, "TGR": {"conf": "fam", "label": ""}, "AGR": {"conf": "fam", "label": ""}, "MGR": {"conf": "fam", "label": ""}, "HBS": {"conf": "fam", "label": ""}, "HGR": {"conf": "fam", "label": ""}, "TSK": {"conf": "prob", "label": "Метрическая книга"}, "TCH": {"conf": "doc", "label": "Метрическая книга"}, "AAS": {"conf": "doc", "label": "Метрическая книга"}, "BOF": {"conf": "fam", "label": "Метрическая книга"}, "ADS": {"conf": "fam", "label": "Метрическая книга"}, "ANL": {"conf": "fam", "label": "Метрическая книга"}, "BGS": {"conf": "fam", "label": ""}, "ATS": {"conf": "fam", "label": ""}, "FAS": {"conf": "ind", "label": "Метрическая книга"}, "FRS": {"conf": "fam", "label": ""}, "LDS": {"conf": "doc", "label": "Метрическая книга"}, "AGN": {"conf": "doc", "label": "Метрическая книга"}, "AGL": {"conf": "fam", "label": ""}, "JSK": {"conf": "prob", "label": "Метрическая книга"}, "KSZ": {"conf": "doc", "label": "Метрическая книга"}, "JS2": {"conf": "prob", "label": "Метрическая книга"}, "RSG": {"conf": "fam", "label": "Метрическая книга"}, "MSK": {"conf": "doc", "label": "Метрическая книга"}, "RSK": {"conf": "fam", "label": "Метрическая книга"}, "DAS": {"conf": "ind", "label": "Метрическая книга"}, "JSM": {"conf": "doc", "label": "Метрическая книга"}, "AKI": {"conf": "fam", "label": ""}, "PUR": {"conf": "fam", "label": ""}, "VDS": {"conf": "fam", "label": "Метрическая книга"}, "VCS": {"conf": "fam", "label": "Метрическая книга"}, "JDS": {"conf": "fam", "label": "Метрическая книга"}, "OMS": {"conf": "doc", "label": "Метрическая книга"}, "VKS": {"conf": "doc", "label": "Метрическая книга"}, "KMS": {"conf": "doc", "label": "Метрическая книга"}, "PSK": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "JIB": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "ESK": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "AHN": {"conf": "fam", "label": ""}, "THN": {"conf": "fam", "label": ""}, "SES": {"conf": "ind", "label": "Метрическая книга"}, "SMD": {"conf": "fam", "label": ""}, "FMD": {"conf": "ind", "label": "Метрическая книга"}, "KKU": {"conf": "fam", "label": ""}, "MMA": {"conf": "fam", "label": ""}, "AGK": {"conf": "fam", "label": ""}, "AG2": {"conf": "fam", "label": ""}, "ELN": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "ALB": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "HPN": {"conf": "fam", "label": ""}, "RAI": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "MPN": {"conf": "fam", "label": ""}, "MRA": {"conf": "fam", "label": ""}, "IKR": {"conf": "doc", "label": ""}, "VSL": {"conf": "fam", "label": ""}, "GIK": {"conf": "fam", "label": ""}, "LVS": {"conf": "fam", "label": ""}, "FPT": {"conf": "doc", "label": "Метрическая книга"}, "AN2": {"conf": "doc", "label": "Метрическая книга"}, "KZA": {"conf": "doc", "label": "Метрическая книга"}, "KZE": {"conf": "doc", "label": "Метрическая книга"}, "ELS": {"conf": "doc", "label": "Метрическая книга"}, "AMK": {"conf": "doc", "label": "Метрическая книга"}, "PUK": {"conf": "doc", "label": "Метрическая книга"}, "MMK": {"conf": "doc", "label": "Метрическая книга"}, "IGA": {"conf": "doc", "label": "Метрическая книга"}, "AVS": {"conf": "ind", "label": ""}, "DFS": {"conf": "ind", "label": ""}, "RAS": {"conf": "fam", "label": ""}, "VAS": {"conf": "fam", "label": ""}, "EAS": {"conf": "fam", "label": ""}, "AN3": {"conf": "fam", "label": ""}, "MPM": {"conf": "fam", "label": ""}, "EPK": {"conf": "fam", "label": ""}, "FPM": {"conf": "fam", "label": ""}, "PPM": {"conf": "fam", "label": ""}, "APM": {"conf": "fam", "label": ""}, "PKP": {"conf": "fam", "label": ""}, "VBN": {"conf": "ind", "label": ""}, "NVK": {"conf": "fam", "label": ""}, "EP1": {"conf": "doc", "label": "Метрическая книга"}, "NAP": {"conf": "doc", "label": "Метрическая книга"}, "AAP": {"conf": "doc", "label": "Метрическая книга"}, "YDP": {"conf": "doc", "label": "Метрическая книга"}, "ETP": {"conf": "doc", "label": "Метрическая книга"}, "AYP": {"conf": "doc", "label": "Метрическая книга"}, "PYP": {"conf": "doc", "label": "Метрическая книга"}, "OYP": {"conf": "doc", "label": "Метрическая книга"}, "AKP": {"conf": "doc", "label": "Метрическая книга"}, "MYP": {"conf": "doc", "label": "Метрическая книга"}, "AUR": {"conf": "doc", "label": "Метрическая книга"}, "MKI": {"conf": "doc", "label": "Метрическая книга"}, "JGD": {"conf": "doc", "label": "Метрическая книга"}, "BSK": {"conf": "doc", "label": "Метрическая книга"}, "MSK2": {"conf": "doc", "label": "Метрическая книга"}, "KOK": {"conf": "fam", "label": ""}, "FSA": {"conf": "fam", "label": ""}, "MKO": {"conf": "fam", "label": ""}, "ASA": {"conf": "fam", "label": ""}, "SAN": {"conf": "fam", "label": ""}, "LMB": {"conf": "fam", "label": ""}, "IMB": {"conf": "fam", "label": ""}, "NZK": {"conf": "fam", "label": ""}, "NFK": {"conf": "fam", "label": ""}, "DSP": {"conf": "doc", "label": "Метрическая книга"}, "EDP": {"conf": "doc", "label": "Метрическая книга"}, "SDP": {"conf": "doc", "label": "Метрическая книга"}, "PVK": {"conf": "doc", "label": "Метрическая книга"}, "EPZ": {"conf": "doc", "label": "Метрическая книга"}, "PPK": {"conf": "doc", "label": "Метрическая книга"}, "NPK": {"conf": "doc", "label": "Метрическая книга"}, "OPK": {"conf": "doc", "label": "Метрическая книга"}, "ZPK": {"conf": "doc", "label": "Метрическая книга"}, "SPK": {"conf": "doc", "label": "Метрическая книга"}, "FGN": {"conf": "doc", "label": "Метрическая книга"}, "VPK": {"conf": "doc", "label": "Метрическая книга"}, "TPK": {"conf": "doc", "label": "Метрическая книга"}, "VNK": {"conf": "doc", "label": "Метрическая книга"}, "ANE": {"conf": "doc", "label": "Метрическая книга"}, "FJK": {"conf": "doc", "label": "Метрическая книга"}, "UMM": {"conf": "doc", "label": "Метрическая книга"}, "UAN": {"conf": "doc", "label": "Метрическая книга"}, "UAT": {"conf": "doc", "label": "Метрическая книга"}, "UZO": {"conf": "doc", "label": "Метрическая книга"}, "URI": {"conf": "doc", "label": "Метрическая книга"}, "UPA": {"conf": "doc", "label": "Метрическая книга"}, "UAL": {"conf": "doc", "label": "Метрическая книга"}, "JMI": {"conf": "doc", "label": "Метрическая книга"}, "JTE": {"conf": "doc", "label": "Метрическая книга"}};
+window.FAMILY_SRC={"OSA": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/documents/bobty-1861.jpg", "caption": "Крещение Осипа · Бобты, 17 января 1861 года · Запись № 10"}]}, "OSO": {"conf": "doc", "label": "Наградные документы"}, "TAO": {"conf": "fam", "label": ""}, "VLO": {"conf": "fam", "label": ""}, "ANO": {"conf": "prob", "label": ""}, "VAV": {"conf": "fam", "label": ""}, "ISV": {"conf": "fam", "label": ""}, "AVT": {"conf": "fam", "label": ""}, "ICS": {"conf": "fam", "label": ""}, "LIC": {"conf": "fam", "label": ""}, "ANT": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/documents/bobty-1861.jpg", "caption": "Крещение Осипа · Бобты, 17 января 1861 года · Запись № 10"}]}, "ANA": {"conf": "prob", "label": "Метрическая книга"}, "SNL": {"conf": "fam", "label": "Метрическая книга"}, "MSL": {"conf": "ind", "label": "Метрическая книга"}, "IGO": {"conf": "prob", "label": ""}, "ALA": {"conf": "doc", "label": "Метрическая книга"}, "VST": {"conf": "fam", "label": ""}, "NPM": {"conf": "fam", "label": ""}, "PMM": {"conf": "fam", "label": ""}, "EBF": {"conf": "fam", "label": ""}, "ANS": {"conf": "prob", "label": ""}, "MPB": {"conf": "fam", "label": ""}, "SVV": {"conf": "fam", "label": ""}, "ASV": {"conf": "fam", "label": ""}, "PYU": {"conf": "fam", "label": ""}, "IYP": {"conf": "fam", "label": ""}, "IRO": {"conf": "prob", "label": ""}, "MIP": {"conf": "prob", "label": ""}, "UIP": {"conf": "prob", "label": ""}, "OBS": {"conf": "fam", "label": ""}, "ABS": {"conf": "fam", "label": ""}, "TGR": {"conf": "fam", "label": ""}, "AGR": {"conf": "fam", "label": ""}, "MGR": {"conf": "fam", "label": ""}, "HBS": {"conf": "fam", "label": ""}, "HGR": {"conf": "fam", "label": ""}, "TSK": {"conf": "prob", "label": "Метрическая книга"}, "TCH": {"conf": "doc", "label": "Метрическая книга"}, "AAS": {"conf": "doc", "label": "Метрическая книга"}, "BOF": {"conf": "fam", "label": "Метрическая книга"}, "ADS": {"conf": "fam", "label": "Метрическая книга"}, "ANL": {"conf": "fam", "label": "Метрическая книга"}, "BGS": {"conf": "fam", "label": ""}, "ATS": {"conf": "fam", "label": ""}, "FAS": {"conf": "ind", "label": "Метрическая книга"}, "FRS": {"conf": "fam", "label": ""}, "LDS": {"conf": "doc", "label": "Метрическая книга"}, "AGN": {"conf": "doc", "label": "Метрическая книга"}, "AGL": {"conf": "fam", "label": ""}, "JSK": {"conf": "prob", "label": "Метрическая книга"}, "KSZ": {"conf": "doc", "label": "Метрическая книга"}, "JS2": {"conf": "prob", "label": "Метрическая книга"}, "RSG": {"conf": "fam", "label": "Метрическая книга"}, "MSK": {"conf": "doc", "label": "Метрическая книга"}, "RSK": {"conf": "fam", "label": "Метрическая книга"}, "DAS": {"conf": "ind", "label": "Метрическая книга"}, "JSM": {"conf": "doc", "label": "Метрическая книга"}, "AKI": {"conf": "fam", "label": ""}, "PUR": {"conf": "fam", "label": ""}, "VDS": {"conf": "fam", "label": "Метрическая книга"}, "VCS": {"conf": "fam", "label": "Метрическая книга"}, "JDS": {"conf": "fam", "label": "Метрическая книга"}, "OMS": {"conf": "doc", "label": "Метрическая книга"}, "VKS": {"conf": "doc", "label": "Метрическая книга"}, "KMS": {"conf": "doc", "label": "Метрическая книга"}, "PSK": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "JIB": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "ESK": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/first/1699.jpg", "caption": "Крещение Евы · 8 октября 1699 года"}]}, "AHN": {"conf": "fam", "label": ""}, "THN": {"conf": "fam", "label": ""}, "SES": {"conf": "ind", "label": "Метрическая книга"}, "SMD": {"conf": "fam", "label": ""}, "FMD": {"conf": "ind", "label": "Метрическая книга"}, "KKU": {"conf": "fam", "label": ""}, "MMA": {"conf": "fam", "label": ""}, "AGK": {"conf": "fam", "label": ""}, "AG2": {"conf": "fam", "label": ""}, "ELN": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "ALB": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "HPN": {"conf": "fam", "label": ""}, "RAI": {"conf": "doc", "label": "Свидетельство о рождении Ираиды"}, "MPN": {"conf": "fam", "label": ""}, "MRA": {"conf": "fam", "label": ""}, "IKR": {"conf": "doc", "label": ""}, "VSL": {"conf": "fam", "label": ""}, "GIK": {"conf": "fam", "label": ""}, "LVS": {"conf": "fam", "label": ""}, "FPT": {"conf": "doc", "label": "Метрическая книга", "scans": [{"scan": "img/documents/bobty-1861.jpg", "caption": "Крещение Осипа · Бобты, 17 января 1861 года · Запись № 10"}]}, "AN2": {"conf": "doc", "label": "Метрическая книга"}, "KZA": {"conf": "doc", "label": "Метрическая книга"}, "KZE": {"conf": "doc", "label": "Метрическая книга"}, "ELS": {"conf": "doc", "label": "Метрическая книга"}, "AMK": {"conf": "doc", "label": "Метрическая книга"}, "PUK": {"conf": "doc", "label": "Метрическая книга"}, "MMK": {"conf": "doc", "label": "Метрическая книга"}, "IGA": {"conf": "doc", "label": "Метрическая книга"}, "AVS": {"conf": "ind", "label": ""}, "DFS": {"conf": "ind", "label": ""}, "RAS": {"conf": "fam", "label": ""}, "VAS": {"conf": "fam", "label": ""}, "EAS": {"conf": "fam", "label": ""}, "AN3": {"conf": "fam", "label": ""}, "MPM": {"conf": "fam", "label": ""}, "EPK": {"conf": "fam", "label": ""}, "FPM": {"conf": "fam", "label": ""}, "PPM": {"conf": "fam", "label": ""}, "APM": {"conf": "fam", "label": ""}, "PKP": {"conf": "fam", "label": ""}, "VBN": {"conf": "ind", "label": ""}, "NVK": {"conf": "fam", "label": ""}, "EP1": {"conf": "doc", "label": "Метрическая книга"}, "NAP": {"conf": "doc", "label": "Метрическая книга"}, "AAP": {"conf": "doc", "label": "Метрическая книга"}, "YDP": {"conf": "doc", "label": "Метрическая книга"}, "ETP": {"conf": "doc", "label": "Метрическая книга"}, "AYP": {"conf": "doc", "label": "Метрическая книга"}, "PYP": {"conf": "doc", "label": "Метрическая книга"}, "OYP": {"conf": "doc", "label": "Метрическая книга"}, "AKP": {"conf": "doc", "label": "Метрическая книга"}, "MYP": {"conf": "doc", "label": "Метрическая книга"}, "AUR": {"conf": "doc", "label": "Метрическая книга"}, "MKI": {"conf": "doc", "label": "Метрическая книга"}, "JGD": {"conf": "doc", "label": "Метрическая книга"}, "BSK": {"conf": "doc", "label": "Метрическая книга"}, "MSK2": {"conf": "doc", "label": "Метрическая книга"}, "KOK": {"conf": "fam", "label": ""}, "FSA": {"conf": "fam", "label": ""}, "MKO": {"conf": "fam", "label": ""}, "ASA": {"conf": "fam", "label": ""}, "SAN": {"conf": "fam", "label": ""}, "LMB": {"conf": "fam", "label": ""}, "IMB": {"conf": "fam", "label": ""}, "NZK": {"conf": "fam", "label": ""}, "NFK": {"conf": "fam", "label": ""}, "DSP": {"conf": "doc", "label": "Метрическая книга"}, "EDP": {"conf": "doc", "label": "Метрическая книга"}, "SDP": {"conf": "doc", "label": "Метрическая книга"}, "PVK": {"conf": "doc", "label": "Метрическая книга"}, "EPZ": {"conf": "doc", "label": "Метрическая книга"}, "PPK": {"conf": "doc", "label": "Метрическая книга"}, "NPK": {"conf": "doc", "label": "Метрическая книга"}, "OPK": {"conf": "doc", "label": "Метрическая книга"}, "ZPK": {"conf": "doc", "label": "Метрическая книга"}, "SPK": {"conf": "doc", "label": "Метрическая книга"}, "FGN": {"conf": "doc", "label": "Метрическая книга"}, "VPK": {"conf": "doc", "label": "Метрическая книга"}, "TPK": {"conf": "doc", "label": "Метрическая книга"}, "VNK": {"conf": "doc", "label": "Метрическая книга"}, "ANE": {"conf": "doc", "label": "Метрическая книга"}, "FJK": {"conf": "doc", "label": "Метрическая книга"}, "UMM": {"conf": "doc", "label": "Метрическая книга"}, "UAN": {"conf": "doc", "label": "Метрическая книга"}, "UAT": {"conf": "doc", "label": "Метрическая книга"}, "UZO": {"conf": "doc", "label": "Метрическая книга"}, "URI": {"conf": "doc", "label": "Метрическая книга"}, "UPA": {"conf": "doc", "label": "Метрическая книга"}, "UAL": {"conf": "doc", "label": "Метрическая книга"}, "JMI": {"conf": "doc", "label": "Метрическая книга"}, "JTE": {"conf": "doc", "label": "Метрическая книга"}};
 window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядвига принесли к крещению дочь Еву. В записи рядом с их именами стоит название деревни Антогине. Был ли Пётр отцом Яна, чья семья появляется в той же деревне позднее, неизвестно.", "JIB": "В записи о крещении Евы сохранилась девичья фамилия матери. Так мы знаем, что жену Петра Скиргайло звали Ядвигой Ибяньской.", "ESK": "8 октября 1699 года в Антогине крестили Еву. В короткой строке на латыни рядом с её именем записаны имена родителей, Петра и Ядвиги. О дальнейшей судьбе девочки сведений пока нет.", "JSK": "В Антогине у Яна и Катажины крестили Мацея, Розалию и Яна. В записях о смерти обоих мальчиков снова назван их отец. Связь этой семьи с Петром и Ядвигой остаётся предположением.", "KSZ": "С 1714 по 1718 год в семье Катажины Шатыньской и Яна Скиргайло трижды крестили детей. В 1720 году умер младший сын Ян, пять лет спустя — Мацей.", "JSM": "У мальчика и его отца было одно имя — Ян. Его крестили в июне 1718 года. В июле 1720 года в той же деревне записали его смерть. Позднее в записях появляется другой Ян, муж Ружи.", "MSK": "В 1714 году у Яна и Катажины крестили сына Мацея. 9 апреля 1725 года в Антогине записали его смерть.", "RSK": "Между двумя записями о сыновьях Яна и Катажины есть ещё одна. В 1716 году в Антогине крестили их дочь Розалию.", "JS2": "В середине XVIII века в Антогине жил Ян, муж Ружи Сунгайло. Его имя сохранилось в записях о детях. Кто были его родители, пока неизвестно.", "RSG": "В 1750 году Ружа и Ян крестили Давида Адама. В записях о семье фамилия Ружи встречается в разных написаниях.", "DAS": "В декабре 1750 года ребёнку дали два имени — Давид Адам. В январе 1786 года Давид обвенчался с Петронелей. Его родство с Казимиром требует подтверждения.", "TSK": "В январе 1784 года Томаш женился на Теофиле. Позднее имена супругов встречаются в записях о детях. Связь жениха с мальчиком, которого крестили в Антогине в 1752 году, пока предположительна.", "TCH": "В разных записях мать детей Томаша названа Теофилой и Богумилой. К моменту венчания с Томашем в 1784 году она уже была вдовой.", "AKI": "В ноябре 1778 года в Жаговичах состоялась свадьба Антония и Теофилы. В следующей брачной записи Теофила уже названа вдовой.", "PUR": "В январе 1786 года Петронеля и Давид Скиргайло обвенчались в Бобтах. В декабре того же года они крестили Викторию.", "VDS": "В декабре 1786 года у Давида и Петронели крестили дочь. В книге осталось её имя — Виктория.", "VCS": "3 июля 1788 года в семье Давида и Петронели крестили сына, записанного в древе под именем Винценты. Двумя годами раньше у них крестили Викторию.", "JDS": "Яна, сына Давида и Петронели, крестили 6 апреля 1795 года. В том же месяце, 24 апреля, записали его смерть.", "OMS": "Онуфрий Матеуш родился 12 сентября 1788 года. На следующий день его крестили. В записи указан отец, Томаш Скиргайло.", "VKS": "Дочери Томаша и Богумилы дали два имени — Виктория Катажина. Её крестили 20 декабря 1792 года.", "KMS": "В феврале 1794 года в семье Томаша крестили Казимира Мацея. В разных прочтениях записи день крещения расходится, поэтому здесь указан только месяц.", "AAS": "Антоний Андрей родился в ноябре 1784 года. В январе 1814 года он женился на Богумиле Офман. В декабре у них родились близнецы.", "BOF": "В январе 1814 года Богумила вышла замуж за Антония. В книгах фамилию невесты записывали по-разному. Среди этих вариантов есть Офман и Гофман.", "ADS": "10 декабря 1814 года в Савечанах у Антония и Богумилы родились близнецы. Мальчику дали имена Анджей Дамазий, девочке — Анеля.", "ANL": "Анеля родилась в Савечанах в один день с братом Анджеем Дамазием. В семейной истории близнецов этот день приходится на декабрь 1814 года.", "BGS": "В 1843 году Богумила Скиргайло вышла замуж за Станислава Медекшу. В ноябре в Савечанах крестили их сына.", "ALA": "Семья Александра и Анели жила в Савечанах. В 1851 году у супругов родился сын Станислав.", "ATS": "Антонина родилась в Савечанах в 1825 году. Она была одной из дочерей Антония и Богумилы Офман.", "FAS": "Феликс Антоний родился в Савечанах в мае 1827 года. Второе имя когда-то привело к путанице с другим Антоном Скиргайло, отцом Осипа из Антогинелей.", "FRS": "В 1829 году в семье Антония и Богумилы в Савечанах родился Франциск. Среди его братьев были Феликс Антоний и Людвик.", "LDS": "В записях о двух браках Людвика, в 1853 и 1873 годах, названы его родители — Антоний Скиргайло и Богумила Офман.", "AGN": "Анеля Ганусовская вышла замуж за Александра Скиргайло в 1848 году. С Савечанами связаны и жизнь её семьи, и последняя запись о ней в июне 1906 года.", "AGL": "В 1853 году Антонина Ганусовская и Людвик Скиргайло обвенчались. Так фамилия Ганусовских ещё раз появляется в истории Скиргайло.", "AHN": "Имя Антония сохранилось в сведениях о дочери Анеле. В 1848 году она вышла замуж за Александра Скиргайло.", "THN": "Тереса и Антоний Ганусовские были родителями Анели. После замужества дочери эта ветвь семьи связана с Савечанами.", "SES": "В сентябре 1823 года в Савечанах крестили Саломею Эмилиану. В записи названы Антоний Скиргайло и Богумила Офман.", "SMD": "В 1843 году Станислав женился на Богумиле Скиргайло. В том же году супруги крестили сына в Савечанах.", "FMD": "В ноябре 1843 года в Савечанах крестили сына Станислава и Богумилы. В записи о мальчике сохранилась и девичья фамилия матери — Скиргайло.", "KZE": "В записи о браке Антона его отца зовут Казимиром. В нескольких других записях рядом с именем Элеоноры стоит имя Пётр. Пока неизвестно, как объяснить это расхождение.", "ELS": "В январе 1866 года Элеонора умерла в Антогинелях. В записи она названа вдовой. Её девичья фамилия Синкевич встречается и в записях о детях.", "AMK": "Анна Магдалена родилась 25 декабря 1829 года, а на следующий день её крестили. В октябре 1857 года она вышла замуж за Феликса Янковского.", "PUK": "На следующий день после рождения, 26 мая 1832 года, Паулину крестили. В феврале 1850 года она обвенчалась с Августином Урбановичем.", "MMK": "Матеуш Михал родился 21 сентября 1837 года в Антогине. Спустя неделю, 28 сентября, его крестили.", "ANT": "Антон родился в Антогине 16 октября 1834 года. При крещении ему дали два имени — Антоний Эдвард. 2 февраля 1860 года он женился на Францишке Петрусевич. Через год в семье родился Осип.", "FPT": "В феврале 1860 года Францишка Петрусевич вышла замуж за Антона Скиргайло. В 1914 году в записи о её смерти вновь встречаются имена детей, в том числе Иосифа и Казимиры.", "OSA": "Осип родился в Антогинелях 16 января 1861 года. На следующий день при крещении записали имена его родителей, Антона и Францишки. Позже в записях о родителях сына называли Иосифом. Был ли он тем самым управляющим имением у Марьина, пока установить не удалось.", "OSO": "В военных документах Осипа Осиповича местом рождения названо село Марино. В 1944 году сержанта Скиргайло дважды наградили медалью «За отвагу» — в апреле и октябре. Связь с семьёй из Антогинелей остаётся версией.", "AN2": "Антоний родился 13 июня 1862 года. Через четыре дня его крестили. Мальчик прожил чуть больше полугода и умер в декабре.", "KZA": "Казимира родилась 16 ноября 1863 года. Её имя сохранилось и в двух более поздних записях о семье, в 1900 и 1914 годах.", "IGA": "В феврале 1900 года Игнатий назван среди сыновей Антона. В Антогинелях у Игнатия и Юзефы родились Болеслав и Мечислав.", "JGD": "Имя Юзефы встречается в записях о двух сыновьях. В 1904 году в Антогинелях родился Болеслав, пять лет спустя — Мечислав.", "BSK": "Болеслав родился в Антогинелях в августе 1904 года. Летом 1935 года он обвенчался с Фелицианой.", "MSK2": "Мечислав родился в Антогинелях 4 апреля 1909 года. В записи о крещении на следующий день названы Игнатий и Юзефа Скиргайло.", "FGN": "3 июля 1935 года Фелициана вышла замуж за Болеслава Скиргайло. В записи о браке ей двадцать шесть лет.", "MKI": "Францишка Петрусевич вышла замуж за Казимира, когда овдовела. Это её второй брак.", "AUR": "В феврале 1850 года Августину было двадцать два года. Тогда он женился на Паулине Скиргайло. В последующие годы имена супругов встречаются в записях о детях.", "FJK": "Осенью 1857 года Феликс Янковский обвенчался с Анной Скиргайло. В записи о браке жениху тридцать два года.", "ANA": "В 1916 году Анну Антоновну записали матерью Михаила Липкевича. Её девичья фамилия — Скиргайло. Отождествлять её с дочерью Антона и Францишки оснований недостаточно.", "SNL": "Шимон Липкевич и Анна Скиргайло названы родителями Михаила. Сын родился в Москве в июне 1916 года.", "MSL": "Михаил родился в Москве 2 июня 1916 года. Через три дня его крестили. Так в одной записи соединились фамилии Липкевич и Скиргайло.", "IGO": "В сведениях об Игнатии встречаются разные годы рождения. Его связь с Осипом Антоновичем по одному отчеству установить нельзя.", "TAO": "В семье Тамару помнят как сестру Владимира Осиповича. В рассказах о родных Тамара Осиповна связана с Казанью и педагогической наукой.", "VLO": "Владимир — сын Осипа Осиповича. У Владимира и Марии Михайловны родились Валерий и Светлана. Через сына Валерия эта линия ведёт к составительнице древа.", "ANO": "В рассказе о Кильдуразах назван Анатолий, один из внуков управляющего. Его место в семье Владимира Осиповича ещё уточняется.", "VAV": "Валерий родился в Буинске. В семье Валерия и Ирины сошлись две линии рассказа — о Скиргайло и о родных из Прикамья.", "ISV": "Ирина сохранила рассказы о родителях, бабушке и дедушке. Её воспоминания связывают Соколовку и Китрюм с историей семьи Скиргайло.", "AVT": "Валерия собрала имена родных на одной схеме. Рассказы матери Ирины помогли ей восстановить историю нескольких поколений.", "ICS": "Иван и Валерия — родители Льва. Через их сына на одной схеме встречаются фамилии Чирковых и Скиргайло.", "LIC": "Лев — сын Валерии и Ивана. По материнской линии его бабушка и дедушка — Ирина и Валерий.", "VST": "Родители Виталия — Александр и Домна Старчиковы. Дочь Ирина сохранила рассказы об этой части семьи.", "NPM": "По воспоминаниям дочери, Нина окончила Сарапульское медицинское училище. Работала медиком в Соколовке, а позднее — в Китрюме.", "PMM": "В семье помнили, как легко Пётр учил стихи и как его отправили учиться на шофёра. По рассказу внучки, с войны он вернулся в сентябре 1945 года и стал бригадиром в Китрюме. Родные называли годом рождения 1904-й, а в документах, по их словам, стоял 1905-й.", "EBF": "О Екатерине рассказывала внучка Ирина. Она помнила, что бабушка работала в типографии. Родные называли днём рождения 13 ноября, а записанной датой — 7 декабря 1915 года. Старшую сестру Екатерины в семье звали Раисией.", "ANS": "В одном семейном рассказе мать Екатерины зовут Анастасией, в другом — Еленой. В свидетельстве о рождении старшей сестры указана Елена Ивановна. Отдельной записи о рождении Екатерины пока нет.", "MPB": "В семейных рассказах Мария Михайловна объединяет три ветви — Басовых, Громовых и Скиргайло. Среди её детей Валерий и Светлана.", "SVV": "Светлана и Валерий — дети Владимира Осиповича и Марии Михайловны. По отцовской линии их дед — Осип Осипович.", "ASV": "Александр — сын Виталия и Нины. Рассказы об их родных сохранила его сестра Ирина.", "PYU": "Юрий стал вторым мужем Нины Петровны. В этой семье родился Иван.", "IYP": "Иван — сын Нины Петровны и Юрия Петровича. С его семьёй связана ветвь Окмаловых.", "IRO": "В семейных сведениях Ирина Рифовна названа женой Ивана Юрьевича Пономарева.", "MIP": "Михаил и Ульяна — дети Ивана Юрьевича. По отцовской линии их бабушка — Нина Петровна.", "UIP": "Ульяна — дочь Ивана Юрьевича и сестра Михаила. Эта часть семьи носит фамилию Пономаревых.", "OBS": "В рассказах о детях Марии Михайловны Олег и Александр носят фамилию Басовых.", "ABS": "Александр Басов — сын Марии Михайловны. В семье был и другой Александр, носивший фамилию Громов.", "TGR": "Татьяна, Александр и Маргарита — дети Марии Михайловны. Их ветвь семьи носит фамилию Громовых.", "AGR": "Александр Громов — брат Татьяны и Маргариты. Среди детей Марии Михайловны его тёзка — Александр Басов.", "MGR": "Маргарита — дочь Марии Михайловны, сестра Татьяны и Александра Громовых.", "HBS": "В семейной схеме сохранилась фамилия отца Олега и Александра Басовых. Его имя пока неизвестно.", "HGR": "Имя отца Татьяны, Александра и Маргариты в семейной схеме не указано. Эту ветвь мы знаем по фамилии Громовых.", "KKU": "Семья называет Кирилла Кустова родным отцом Петра. Отчество Мартьянович Пётр получил от человека, который его усыновил.", "MMA": "Внучка Петра рассказывала, что Мартьян усыновил её дедушку. В отчестве Петра сохранилось имя приёмного отца.", "AGK": "Имя сестры Петра в рассказах передавали по-разному. Семья помнила, что вместе с сестрой Катериной её выслали в Сибирь.", "AG2": "Катерина была одной из сестёр Петра. В семейной памяти остался рассказ о высылке сестёр в Сибирь.", "ELN": "Елена Ивановна названа матерью Ираиды в её свидетельстве о рождении. В рассказах внучки именно Еленой звали и мать Екатерины.", "ALB": "В свидетельстве о рождении Ираиды её отец записан как Александр Яковлевич Постников. Его связь с семьёй Якова Димитриевича ещё уточняется.", "HPN": "В семье помнили фамилию второго мужа Елены Ивановны. Её взял сын Елены Михаил. Имя самого Панова пока неизвестно.", "RAI": "В семье её называли Раисией, а в свидетельстве о рождении записали Ираидой. Она родилась в феврале 1904 года в Первоуральске. По воспоминаниям родных, Ираида воспитывала младшую сестру Екатерину.", "MPN": "По воспоминаниям родных, Михаил взял фамилию второго мужа своей матери Елены Ивановны. Так в этой части семьи появилась фамилия Панов.", "MRA": "Михаил был сыном Ираиды и Василия Бирюковых. В семье помнили, что с ним поддерживала связь тётя Екатерина.", "IKR": "Первого мужа Екатерины звали Иваном Кротиковым. О его судьбе в годы войны сохранились разные сведения. Связь с семьёй Петра и Евдокии по записи 1913 года ещё предстоит подтвердить.", "VSL": "В рассказах семьи Василий назван вторым мужем Екатерины. У них родилась дочь Людмила.", "GIK": "Галину, дочь Екатерины и Ивана, в семье называли тётей Галей. В воспоминаниях о её детстве упоминается Первоуральск.", "LVS": "Людмила вместе с матерью Екатериной уехала в Китрюм. Родные вспоминают её как тётю Люду.", "AVS": "Александр Васильевич и Домна Фёдоровна жили в Соколовке. Рассказы об их детях сохранились в семье Старчиковых.", "DFS": "В сведениях о Соколовке Домна Фёдоровна упомянута среди работников колхоза. До замужества она носила фамилию Антропова.", "RAS": "Римму родные помнят как старшую дочь Александра и Домны Старчиковых.", "VAS": "Валентина — одна из дочерей Александра и Домны. В рассказах о семье её имя встречается рядом с именами Риммы и Евгении.", "EAS": "Евгения была одной из сестёр Виталия Старчикова. Их родители — Александр и Домна из Соколовки.", "AN3": "В семье Старчиковых Анатолия вспоминали как младшего сына Александра Васильевича и Домны Фёдоровны.", "MPM": "В рассказе о Петре Мартьяновиче сохранилось упоминание о его матери. Родные называли её падчерицей Мартьяна. Имя пока неизвестно.", "EPK": "Екатерина Панькова была первой женой Петра Мартьяновича. У них родились три дочери — Фетинья, Прасковья и Анна.", "FPM": "Фетинья — одна из трёх дочерей Петра и Екатерины Паньковой. Двух её сестёр звали Прасковьей и Анной.", "PPM": "В рассказе о первой семье Петра Мартьяновича Прасковья названа вместе с сёстрами Фетиньей и Анной.", "APM": "Анна — дочь Петра Мартьяновича и Екатерины Паньковой. В семейных сведениях год её рождения — 1933-й.", "PKP": "Прасковья Пономарева известна семье как мать Юрия Петровича. Через сына её ветвь связана с семьёй Нины Петровны.", "VBN": "Василий Николаевич родился в 1900 году в Первоуральске. У Василия и Ираиды Бирюковых родился сын Михаил.", "NVK": "В семейной тетради рядом с именем Нины Васильевны сохранилась фамилия Крылова. Она была женой Михаила Бирюкова.", "EP1": "В октябре 1902 года семья Постниковых потеряла двухлетнюю дочь Екатерину. Спустя годы тем же именем назвали другую девочку в семье.", "NAP": "Николай родился и был крещён в один день, 28 июля 1902 года. Его родители — Александр и Елена Постниковы.", "AAP": "В декабре 1909 года у Александра и Елены Постниковых родилась Анастасия. На следующий день после рождения её крестили.", "YDP": "В июле 1858 года Яков Постников женился на Екатерине из деревни Починской. В записях о детях менялось и описание его занятия. В 1864 году Яков назван мастеровым.", "ETP": "В брачной записи 1858 года указано, откуда приехала невеста Якова. Екатерина была из деревни Починской Билимбаевского завода.", "AYP": "Анастасия родилась 27 октября 1859 года. В записи о крещении на следующий день названы её родители Яков и Екатерина Постниковы.", "PYP": "Параскева родилась в сентябре 1861 года. В то время её отца Якова записали временнообязанным крестьянином.", "OYP": "Ольга родилась 5 июля 1864 года. В записи о крещении её отец Яков Постников назван мастеровым.", "AKP": "В апреле 1867 года Яков и Екатерина Постниковы крестили Акилину. В записи указана Шайтанская волость.", "MYP": "В конце сентября 1876 года умер маленький Михаил. В записи о нём сохранилось имя отца, Якова Постникова.", "KOK": "Родные запомнили сестру Александра по домашнему прозвищу «коконька». О ней рассказывали, что она жила в монастыре и лечила людей.", "FSA": "Фёдор — отец Домны Фёдоровны. Через дочь фамилия Антроповых связана со Старчиковыми из Соколовки.", "MKO": "В семье сохранилось имя матери Домны — Мария. До замужества, по рассказам близких, она носила фамилию Копотева.", "ASA": "Анатолий Степанович родился в Соколовке в ноябре 1915 года. Он стал полным кавалером ордена Славы. С его жизнью связан Сарапул.", "SAN": "Имя Степан восстановлено по отчествам Фёдора и Анатолия Антроповых. Других сведений об их отце пока мало.", "LMB": "Любовь — дочь Михаила Васильевича и Нины Васильевны. По отцовской линии она внучка Ираиды Александровны.", "IMB": "Ирина и Любовь — сёстры. Их отец Михаил был сыном Ираиды Бирюковой, которую родные звали Раисией.", "NZK": "Среди братьев Петра Мартьяновича в семье вспоминали Назара и Нефёда. С именем Назара связан рассказ о высылке.", "NFK": "В воспоминаниях о семье Нефёд назван вместе с братом Назаром. Их судьбы родные связывали с раскулачиванием.", "DSP": "В октябре 1836 года Димитрий Постников женился на Евдокии. В брачной записи он назван крепостным крестьянином Шайтанского завода.", "EDP": "К венчанию с Димитрием Постниковым в октябре 1836 года Евдокия уже была вдовой. В следующем году родился Яков.", "SDP": "Стефан родился в октябре 1839 года, двумя годами позже брата Якова. В записях о семье упоминается Шайтанский завод.", "PVK": "В записях о крещении детей Пётр Васильевич назван крестьянином Шайтанского завода. Связь этой семьи с Иваном Кротиковым из рассказа об Екатерине пока предположительна.", "EPZ": "Имя Евдокии Порфирьевны повторяется рядом с именем Петра Васильевича в записях о детях Кротиковых. Совпадения имён ещё недостаточно для подтверждения всей линии.", "PPK": "Павел родился 10 марта 1903 года. В тот же день его крестили. В записи названы Пётр и Евдокия Кротиковы.", "NPK": "Николай родился и был крещён 8 мая 1906 года. Запись относится к семье Кротиковых с Шайтанского завода.", "OPK": "Ольга родилась 27 июня 1907 года. Пётр и Евдокия Кротиковы крестили дочь на следующий день.", "ZPK": "В ноябре 1909 года у Петра и Евдокии Кротиковых родилась Зоя. Между рождением и крещением девочки прошёл один день.", "SPK": "В 1919 году в книге появилась запись о смерти маленького Стефана Кротикова. Его год рождения установлен приблизительно.", "VPK": "Василий родился 20 марта 1901 года. На следующий день его крестили. В записи указаны имена Петра и Евдокии Кротиковых.", "TPK": "Таисия родилась 27 сентября 1904 года. Три дня спустя в запись о крещении внесли её имя.", "VNK": "Василий Никитич и Анна Ефремовна названы родителями Феодора в 1886 году. Считать их родителями Петра Васильевича можно пока лишь предположительно.", "ANE": "В феврале 1886 года у Анны Ефремовны и Василия Никитича родился Феодор. Связь с семьёй Петра Кротикова пока не подтверждена.", "UMM": "В июле 1851 года в семье Августина и Паулины родился Маврикий. В записи о нём сохранилась девичья фамилия матери — Скиргайло.", "UAN": "Анна родилась летом 1853 года. Её родители Августин Урбанович и Паулина Скиргайло обвенчались тремя годами раньше.", "UAT": "В апреле 1855 года у Августина и Паулины родился Антоний. В записи о сыне его мать названа урождённой Скиргайло.", "UZO": "В августе 1857 года семья Урбановичей пополнилась дочерью. Девочке дали имя Зофья.", "URI": "Ипполит родился летом 1861 года. В марте 1865 года семья потеряла двоих детей — Павлину и Ипполита.", "UPA": "Павлина родилась в августе 1863 года. В марте 1865 года девочка умерла, а через пять дней умер её брат Ипполит.", "UAL": "Альбина родилась в марте 1866 года. В записи о ней названы Августин Урбанович и Паулина из семьи Скиргайло.", "JMI": "В сентябре 1858 года у Феликса и Анны Янковских родилась Михалина. В записи сохранилась и девичья фамилия матери — Скиргайло.", "JTE": "В сентябре 1860 года у Феликса и Анны Янковских родилась Текля. Её старшей сестре Михалине тогда исполнилось два года."};
 </script>
 <script>// Раскладка и отрисовка древа. Базовые люди стоят на заданных местах,
@@ -2149,14 +2182,14 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
     body.innerHTML = html;
     var d = $('branchView'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
-  // просмотр скана прямо на сайте: ссылки на архив сканов открываются в окне, нажатие — увеличить
+  // Локальные сканы летописи и карточек открываются в одном окне.
   document.body.appendChild($('scanView'));
 
   document.addEventListener('click',function(e){
-    var a=e.target.closest('a.p-doc');
+    var a=e.target.closest('a.p-doc, a.doc-open');
     if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    openScanLocal(a.getAttribute('href'),a.textContent);
+    openScanLocal(a.getAttribute('href'),a.dataset.title || a.querySelector('img')?.alt || a.textContent);
   });
   $('scanImg').addEventListener('click', function(e){
     var img = e.currentTarget, body = $('scanBody'), r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
@@ -2167,7 +2200,8 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
   function openScanLocal(src, title){
     var img = $('scanImg'); img.classList.remove('zoom'); img.src = src; img.alt = title;
     $('scanTitle').textContent = title; $('scanOrig').href = src;
-    var d = $('scanView'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    $('scanBody').scrollTop = $('scanBody').scrollLeft = 0;
+    var d = $('scanView'); if (d.showModal && !document.documentElement.classList.contains('touring')) d.showModal(); else d.setAttribute('open', '');
   }
   [$('faImg'), $('faZoom')].forEach(function(b){ if (b) b.onclick = function(){ var fi = $('faImg'); openScanLocal(fi.dataset.src, fi.dataset.title || ''); }; });
   document.querySelectorAll('.fa-go').forEach(function(b){ b.onclick = function(){
@@ -2339,7 +2373,11 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
   // ссылка на человека: …/drevo/?p=КОД — открыть схему на нём и его карточку
   try {
     var deep = new URLSearchParams(location.search).get('p');
-    if (deep && (window.FAMILY_PEOPLE || {})[deep]) setTimeout(function(){ window.familyFocus(deep); }, 600);
+    if (deep && (window.FAMILY_PEOPLE || {})[deep]) setTimeout(function(){
+      if (document.documentElement.classList.contains('touring')) {
+        window.addEventListener('familytourend', function(){ window.familyFocus(deep); }, {once:true});
+      } else window.familyFocus(deep);
+    }, 600);
   } catch(e) {}
 
   // полоса прочитанного и появление блоков
@@ -2655,7 +2693,7 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
     closePanel();
   };
   function siblings(){ return document.querySelectorAll('#page > :not(#panel)'); }
-  function openPanel(pid){
+  function openPanel(pid, demo){
     clearTimeout(closeT);
     if (panel.hidden) lastFocus = document.activeElement;
     current = pid || '';
@@ -2684,14 +2722,14 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
     panel.hidden = false; panel.querySelector('.panel-box').scrollTop=0; void panel.offsetWidth; panel.classList.add('open');
     [].forEach.call(siblings(), function(n){ n.inert = true; });
     document.body.classList.add('panel-open');
-    if (!history.state || history.state.panel === undefined) { try { history.pushState({panel: current}, ''); } catch(e) {} }
+    if (!demo && (!history.state || history.state.panel === undefined)) { try { history.pushState({panel: current}, ''); } catch(e) {} }
     msg.textContent = ''; msg.className = 'form-msg';
     if (typeof syncKind === 'function') { delete form.dataset.prefill; syncKind(); }
     loadDraft();
     renderPanel();
-    setTimeout(function(){ $('panelClose').focus(); }, 30);
+    if (!demo) setTimeout(function(){ if (panel.classList.contains('open')) $('panelClose').focus(); }, 30);
   }
-  // «Жизнь»: художественный рассказ о человеке (по архивным данным и воспоминаниям родных)
+  // «Жизнь»: художественный рассказ о человеке (по документам и воспоминаниям родных)
   function isDead(dt){ dt = String(dt || ''); var y = dt.match(/\d{4}/); return /†|–\s*\S/.test(dt) || !!(y && +y[0] < 1910); }
   function renderBio(pid){
     var box = $('pBio'); if (!box) return;
@@ -2857,7 +2895,7 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
   }
   // ловушка фокуса: в открытой карточке и в окне тура Tab ходит по кругу и не уходит на страницу под затемнением
   document.addEventListener('keydown', function(e){
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || ($('scanView').open && !document.documentElement.classList.contains('touring'))) return;
     var box = document.querySelector('.tour-card.in') || (panel.classList.contains('open') ? panel.querySelector('.panel-box') : null);
     if (!box) return;
     var f = [].filter.call(box.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not([tabindex="-1"]),select:not([disabled]),textarea,summary,[tabindex="0"]'), function(n){ return n.offsetParent !== null; });
@@ -2924,10 +2962,6 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
       var i = form.elements[f]; data[f] = i ? i.value : '';
     });
     if (data.kind === 'correction') data.relation = '';
-    // источник из необязательных полей дописываем к тексту одной строкой — так его видно и в старых версиях сайта
-    var sv = function(id){ var f = $(id); return f ? f.value.trim() : ''; };
-    var ref = [sv('sArch'), sv('sFond') && 'ф. ' + sv('sFond'), sv('sOpis') && 'оп. ' + sv('sOpis'), sv('sDelo') && 'д. ' + sv('sDelo'), sv('sList') && sv('sList'), sv('sUrl')].filter(Boolean).join(', ');
-    if (ref || sv('sConf')) data.text = (data.text ? data.text.trim() + '\n\n' : '') + (ref ? 'Источник: ' + ref + '.' : '') + (sv('sConf') ? ' Уверенность: ' + sv('sConf') + '.' : '');
     else if (data.kind !== 'person') { data.relation = ''; data.name = ''; data.dates = ''; data.place = ''; data.occupation = ''; }
     var btn = $('fSend');
     var bad = data.kind === 'person' ? (!data.name.trim() && 'fName') : (!data.text.trim() && 'fText');
@@ -2963,7 +2997,6 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
         $('draftNote').hidden = true;
         msg.scrollIntoView({block: 'nearest', behavior: 'smooth'});
         ['name','dates','place','occupation','text'].forEach(function(f){ form.elements[f].value = ''; });
-        ['sArch','sFond','sOpis','sDelo','sList','sUrl','sConf'].forEach(function(id){ var f = $(id); if (f) f.value = ''; });
         if (data.kind === 'correction') { kindSel.value = 'story'; delete form.dataset.prefill; syncKind(); }
         btn.classList.add('done'); btn.textContent = '✓ Сохранено';
         setTimeout(function(){ btn.classList.remove('done'); btn.textContent = 'Сохранить'; }, 2200);
@@ -2999,6 +3032,7 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
     return call('POST', '', data).then(function(res){ return load(res && res.entry); }).then(function(){ if (!panel.hidden) openPanel(current); });
   };
   window.familyHidePanel = closePanel;
+  window.familyEndDemo = function(){ hidePanel(); panel.hidden = true; };
   renderFeed(); // сначала показать снимок, сделанный при сборке
   addEventListener('online', function(){ load(); });
   // свежие дополнения родных подтягиваются сами, пока страница открыта
@@ -3244,134 +3278,133 @@ window.FAMILY_BIO={"PSK": "В октябре 1699 года Пётр и Ядви�
   window.familyPhotoReset = function(){ box.hidden = true; img = null; ready = false; manual(false); if ($('phFile')) $('phFile').value = ''; say(''); };
 })();
 </script>
-<script>// Тур по сайту: запускается сам при первом визите, повторяется кнопкой «Как пользоваться сайтом».
-// Подсвечивает часть страницы, рядом — карточка с объяснением. Главное — показать, как дописать и исправить данные.
+<script>
+// Одна экскурсия для телефона и компьютера. Показ не добавляет записей в историю браузера.
 (function(){
-  var $ = function(id){ return document.getElementById(id); };
-  var KEY = 'tourSeen', canEdit = !document.documentElement.classList.contains('readonly');
-  var DEMO = 'VAV'; // на ком показываем карточку человека
-
-  function panelOpen(){ var p = $('panel'); return p && !p.hidden; }
-  function openDemo(){ if (!panelOpen() && window.familyOpenPanel) window.familyOpenPanel(DEMO); }
-  function closeDemo(){ setKind('story'); if (panelOpen() && window.familyHidePanel) window.familyHidePanel(); }
-  function lineDemo(){ if (window.familyLineFirst) window.familyLineFirst(DEMO); }
-  function setKind(v){ var k = $('fKind'); if (k && k.value !== v) { k.value = v; k.dispatchEvent(new Event('change')); } }
-
-  var STEPS = [
-    {title: 'Добро пожаловать!', text: 'Это общее древо всех наших родов. За минуту покажу, как найти себя, проследить свою линию' + (canEdit ? ' и самому дописать или исправить сведения.' : ', открыть карточку человека с биографией и воспоминаниями.'), center: true, before: closeDemo},
-    {sel: '#finder', title: 'Найдите себя', text: 'Начните вводить имя или фамилию — можно и латиницей, и с опечаткой. Сайт найдёт человека на схеме и покажет его линию.', before: closeDemo},
-    {sel: '.hero-shields', title: 'Гербы фамилий', text: 'Выберите знак, чтобы прочитать о семье и перейти к ней на схеме.', before: closeDemo},
-    {sel: '.tree-sec .tbar', title: 'Кнопки схемы', text: '− и + — масштаб; «Лупа» — увеличительное стекло; «Крупный текст» — всё крупнее; «Анимация» — древо вырастает заново; «Во весь экран». Схему двигайте пальцем или мышью.', before: closeDemo},
-    {sel: '#bigText', title: 'Крупный текст', text: 'Если мелко — нажмите «Крупный текст». Сайт запомнит выбор и в следующий раз откроется так же.', before: closeDemo},
-    {sel: '#lensbtn', title: 'Лупа', text: 'Нажмите «Лупа» и ведите курсором по схеме — под ним увеличительное стекло. На телефоне нажмите на схему и подержите палец.', before: closeDemo},
-    {sel: '#scroller', title: 'Вся линия человека', text: 'Нажмите на человека, чтобы открыть карточку. Кнопка «Показать линию» выделит на схеме его предков и потомков.', before: function(){ closeDemo(); lineDemo(); }},
-    {sel: '#lineNote', title: 'Линия и ветка списком', text: 'Здесь итог линии. «Открыть карточку» — подробности о человеке, «Ветка списком» — все предки и потомки по поколениям, их можно распечатать или сохранить в PDF. «Снять подсветку» — вернуть всё древо.', before: function(){ closeDemo(); lineDemo(); }},
-    {sel: '#story', title: 'История рода по векам', text: 'События семейной истории до 1930 года собраны по векам. Нажмите на имя, и схема покажет линию этого человека.', before: closeDemo},
-    {sel: '#memories', title: 'Воспоминания родных', text: 'Здесь собраны воспоминания и дополнения родных. Они же видны в карточке каждого человека, о ком идёт речь.', before: closeDemo},
-    {sel: '#fKind', title: 'Что можно добавить', text: 'Воспоминание или историю, факт (даты, места, работа, награды), нового родственника — или исправить данные этого человека.', edit: true, before: function(){ openDemo(); setKind('story'); }},
-    {sel: '#phPick', title: 'Фото человека', text: 'Добавьте фото — больше ничего заполнять не нужно. Сайт сам найдёт лицо и поставит голову ровно по центру круга, в том же размере, что у всех.', edit: true, before: function(){ openDemo(); setKind('story'); }},
-    {sel: '#addForm .pfields', title: 'Исправить данные', text: 'Выберите «Исправить данные этого человека» — поля уже заполнены. Поправьте имя, годы или подпись: правка сразу появится в древе, одобрение не нужно.', edit: true, before: function(){ openDemo(); setKind('correction'); }},
-    {sel: '#fText', title: 'Откуда вы знаете', text: 'Коротко напишите, почему исправляете или откуда сведения: документ, помню сам, рассказ бабушки.', edit: true, before: function(){ openDemo(); setKind('correction'); }},
-    {sel: '#fAuthor', title: 'Кто вы', text: 'Подпишитесь, например «Юлия, внучка Николая», и нажмите «Сохранить». Нового родственника добавляют так же: выберите «Нового родственника» и укажите, кем он приходится.', edit: true, before: function(){ openDemo(); setKind('correction'); }},
-    {sel: '#addAny', title: 'Общее дополнение', text: 'Если сведения не про одного человека — история семьи, фотография, документ, — нажмите эту кнопку.', edit: true, before: closeDemo},
-    {title: 'Готово!', center: true, text: (canEdit ? 'Всё, что добавляют родные, сразу попадает на сайт — без проверок. ' : 'Дополнения и исправления присылайте тому, кто прислал вам ссылку. ') + 'Тур можно повторить кнопкой «Как пользоваться сайтом» в начале страницы.', before: closeDemo}
-  ].filter(function(s){ return canEdit || !s.edit; });
-  // на телефоне — короткий тур: приветствие, поиск, крупный текст, линия человека, ветка списком, готово
-  var SHORT = ['#finder', '#bigText', '#scroller', '#lineNote'];
-  if (matchMedia('(max-width: 640px)').matches) STEPS = STEPS.filter(function(s){ return !s.sel || SHORT.indexOf(s.sel) >= 0; });
-
-  var shade, hole, card, i = 0, raf = 0, active = false, lastFocus = null;
-
-  function build(){
-    shade = document.createElement('div'); shade.className = 'tour-shade';
-    hole = document.createElement('div'); hole.className = 'tour-hole';
-    card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'tourTitle');
-    card.innerHTML = '<div class="tour-step" id="tourStep"></div><h3 id="tourTitle"></h3><p id="tourText"></p>' +
-      '<div class="tour-dots" id="tourDots" aria-hidden="true"></div>' +
-      '<div class="tour-btns"><button type="button" class="tour-skip" id="tourSkip">Пропустить</button>' +
-      '<span class="tour-nav"><button type="button" class="tour-back" id="tourBack">Назад</button><button type="button" class="tour-next" id="tourNext">Далее</button></span></div>';
-    document.body.appendChild(shade); document.body.appendChild(hole); document.body.appendChild(card);
-    $('tourSkip').onclick = finish; $('tourBack').onclick = function(){ go(i - 1); }; $('tourNext').onclick = function(){ i < STEPS.length - 1 ? go(i + 1) : finish(); };
-    shade.onclick = function(){}; // клики мимо карточки не уходят на страницу
-    document.addEventListener('keydown', key);
-    addEventListener('resize', place); addEventListener('scroll', place, true);
+  const $ = id => document.getElementById(id);
+  const key = 'drevo.skirgailo.tourSeen', pid = 'OSA';
+  const steps = [
+    [null, 'Добро пожаловать!', 'Сейчас я кратко покажу, как пользоваться сайтом семьи Скиргайло. Вместе найдём Осипа на древе и откроем запись о его крещении.'],
+    ['.doors a[href="#tree"]', 'Откройте древо', 'Эта кнопка ведёт к схеме семьи. Двигайте её пальцем или мышью. Кнопки «+» и «−» меняют масштаб.'],
+    ['#findInput', 'Найдите человека', 'Начните писать имя или фамилию и выберите человека из списка. Откроется его карточка, а на древе подсветится его линия.'],
+    ['#canvas .node[data-pid="OSA"] rect.card', 'Выберите имя на древе', 'Можно нажать прямо на имя. Вот Осип Антонович Скиргайло. Давайте заглянем в его карточку.'],
+    ['#pBio', 'Прочитайте биографию', 'В карточке есть рассказ о человеке. Ниже можно перейти к его родным, а кнопка «Показать линию» выделит предков и потомков.'],
+    ['#pDocs a', 'Откройте документ', 'Если к карточке приложен скан, нажмите на него. Здесь сохранилась запись о крещении Осипа в 1861 году.'],
+    ['#scanBody', 'Рассмотрите запись', 'Запись № 10 идёт третьей сверху. Нажмите на лист, чтобы увеличить его. В летописи так же открываются документы разных лет.']
+  ];
+  let index = 0, active = false, focus, origin, frame, demo = false;
+  const shade = document.createElement('div'), hole = document.createElement('div'), card = document.createElement('div');
+  shade.className = 'tour-shade'; hole.className = 'tour-hole'; card.className = 'tour-card';
+  card.setAttribute('role','dialog'); card.setAttribute('aria-modal','true');
+  card.setAttribute('aria-labelledby','tourTitle'); card.setAttribute('aria-describedby','tourText');
+  card.innerHTML = '<button type="button" class="tour-close" id="tourClose" aria-label="Закрыть экскурсию">×</button>'+
+    '<div aria-live="polite" aria-atomic="true"><div class="tour-step" id="tourStep"></div><h3 id="tourTitle"></h3><p id="tourText"></p></div>'+
+    '<div class="tour-dots" id="tourDots" aria-hidden="true"></div>'+
+    '<div class="tour-btns"><button type="button" class="tour-skip" id="tourSkip">Не сейчас</button>'+
+    '<button type="button" class="tour-back" id="tourBack">Назад</button><button type="button" class="tour-next" id="tourNext">Далее</button></div>';
+  shade.hidden = hole.hidden = card.hidden = true;
+  document.body.append(shade,hole,card);
+  const sc = $('scroller'), scan = $('scanView'), box = $('panel').querySelector('.panel-box');
+  function closeDemo(){
+    if (scan.open) scan.close ? scan.close() : scan.removeAttribute('open');
+    if (demo) { window.familyEndDemo(); demo = false; }
   }
-  function key(e){
-    if (!active) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(); }
-    else if (e.key === 'ArrowRight') go(i + 1);
-    else if (e.key === 'ArrowLeft') go(i - 1);
+  function position(){
+    if (!active || !index) return;
+    const t = document.querySelector(steps[index][0]);
+    if (!t) { finish(); return; }
+    const vh = innerHeight, gap = 18, h = card.offsetHeight;
+    const space = Math.max(70,vh - h - 2*gap);
+    document.documentElement.style.setProperty('--tour-space', space+'px');
+    if (index <= 3) {
+      t.scrollIntoView({block:'center', inline:'center', behavior:'instant'});
+      const b = t.getBoundingClientRect();
+      window.scrollBy({top:b.top+b.height/2-space/2,behavior:'instant'});
+    } else if (index <= 5) {
+      const r = t.getBoundingClientRect(), br = box.getBoundingClientRect();
+      box.scrollTop += r.top + r.height/2 - (br.top + Math.max(0,space-br.top)/2);
+    }
+    const r = t.getBoundingClientRect();
+    const top = Math.max(5, r.top-6), left = Math.max(5,r.left-6);
+    hole.style.transform = 'translate('+left+'px,'+top+'px)';
+    hole.style.width = Math.max(0,Math.min(innerWidth-5,r.right+6)-left)+'px';
+    hole.style.height = Math.max(0,Math.min(space+6,r.bottom+6)-top)+'px';
   }
-
-  function target(){ var s = STEPS[i]; return s && s.sel ? document.querySelector(s.sel) : null; }
-
-  function go(n){
-    if (n < 0 || n >= STEPS.length) return;
-    i = n; var s = STEPS[i];
-    if (s.before) s.before();
-    $('tourStep').textContent = 'Шаг ' + (i + 1) + ' из ' + STEPS.length;
-    $('tourTitle').textContent = s.title; $('tourText').textContent = s.text;
-    $('tourBack').hidden = i === 0;
-    $('tourNext').textContent = i === 0 ? 'Показать' : i === STEPS.length - 1 ? 'Готово' : 'Далее';
-    $('tourSkip').textContent = i === 0 ? 'Не сейчас' : 'Пропустить';
-    $('tourDots').innerHTML = STEPS.map(function(_, k){ return '<i' + (k === i ? ' class="on"' : '') + '></i>'; }).join('');
-    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
-    setTimeout(function(){
-      var t = target();
-      if (t) { try { t.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'}); } catch(e) { t.scrollIntoView(); } }
-      place(); $('tourNext').focus({preventScroll: true});
-    }, s.before ? 380 : 30);
-  }
-
   function place(){
-    if (!active) return;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function(){
-      var t = target(), vw = innerWidth, vh = innerHeight, phone = vw < 640;
-      if (!t || STEPS[i].center) {
-        hole.style.opacity = '0'; shade.classList.add('dim');
-        card.className = 'tour-card in center'; card.style.left = card.style.top = ''; return;
-      }
-      shade.classList.remove('dim'); hole.style.opacity = '1';
-      var r = t.getBoundingClientRect(), pad = 8;
-      var top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad);
-      var bottom = Math.min(vh - 4, r.bottom + pad), right = Math.min(vw - 4, r.right + pad);
-      hole.style.transform = 'translate(' + left + 'px,' + top + 'px)';
-      hole.style.width = Math.max(0, right - left) + 'px'; hole.style.height = Math.max(0, bottom - top) + 'px';
-      var ch = card.offsetHeight, cw = card.offsetWidth;
-      if (phone) {
-        // на телефоне — листок внизу или вверху экрана, там, где не закрывает подсвеченное
-        card.className = 'tour-card in sheet ' + ((r.top + r.bottom) / 2 > vh * 0.55 ? 'up' : 'down');
-        card.style.left = card.style.top = '';
-        return;
-      }
-      card.className = 'tour-card in float';
-      var y = bottom + 14 + ch < vh ? bottom + 14 : top - 14 - ch >= 4 ? top - 14 - ch : Math.max(8, vh - ch - 8);
-      var x = Math.min(Math.max(12, (left + right) / 2 - cw / 2), vw - cw - 12);
-      card.style.left = x + 'px'; card.style.top = y + 'px';
-    });
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(position);
   }
-
+  function go(n){
+    if (!active || n < 0) return;
+    if (n >= steps.length) { finish(); return; }
+    index = n;
+    if (n < 4) closeDemo();
+    else {
+      if (n !== 6 && scan.open) scan.close ? scan.close() : scan.removeAttribute('open');
+      if (!demo) { window.familyOpenPanel(pid, true); demo = true; }
+      if (n === 6) $('pDocs').querySelector('a').click();
+    }
+    $('tourStep').textContent = n ? 'Шаг '+n+' из '+(steps.length-1) : 'Экскурсия по сайту';
+    $('tourTitle').textContent = steps[n][1]; $('tourText').textContent = steps[n][2];
+    $('tourSkip').hidden = n !== 0; $('tourBack').hidden = !n;
+    $('tourNext').textContent = ['Начать','Далее','К древу','К карточке','К документу','Открыть','Готово'][n];
+    $('tourDots').innerHTML = steps.slice(1).map((_,k)=>'<i'+(k+1===n?' class="on"':'')+'></i>').join('');
+    $('tourDots').hidden = !n;
+    shade.classList.toggle('dim',!n); hole.hidden = !n;
+    card.className = 'tour-card in '+(n ? 'down' : 'center');
+    card.scrollTop = 0;
+    $('tourNext').focus({preventScroll:true});
+    position(); place();
+  }
   function start(){
-    if (active) return;
-    if (!shade) build();
-    active = true; lastFocus = document.activeElement;
+    if (active || $('panel').classList.contains('open') || scan.open) return;
+    active = true; focus = document.activeElement;
+    origin = [scrollX,scrollY,sc.scrollLeft,sc.scrollTop];
     document.documentElement.classList.add('touring');
-    shade.hidden = hole.hidden = card.hidden = false;
+    $('page').inert = true;
+    shade.hidden = card.hidden = false;
     go(0);
+    for (const storage of ['localStorage','sessionStorage']){
+      try { window[storage].setItem(key,'1'); } catch(e) {}
+    }
   }
   function finish(){
-    active = false; closeDemo();
-    try { localStorage.setItem(KEY, '1'); } catch(e) {}
-    document.documentElement.classList.remove('touring');
+    if (!active) return;
+    active = false; cancelAnimationFrame(frame);
+    closeDemo();
     shade.hidden = hole.hidden = card.hidden = true;
-    if (lastFocus && lastFocus.focus) try { lastFocus.focus({preventScroll: true}); } catch(e) {}
+    card.className = 'tour-card';
+    $('page').inert = false;
+    document.documentElement.classList.remove('touring');
+    document.documentElement.style.removeProperty('--tour-space');
+    sc.scrollTo({left:origin[2],top:origin[3],behavior:'instant'});
+    window.scrollTo({left:origin[0],top:origin[1],behavior:'instant'});
+    if (focus && focus.focus) focus.focus({preventScroll:true});
+    window.dispatchEvent(new Event('familytourend'));
   }
-
-  var btn = $('tourBtn'); if (btn) btn.onclick = start;
-  window.familyTour = start;
-
-  // Тур открывается по кнопке, чтобы не перекрывать начало истории.
+  $('tourSkip').onclick = $('tourClose').onclick = finish;
+  $('tourBack').onclick = () => go(index-1);
+  $('tourNext').onclick = () => go(index+1);
+  shade.onclick = function(e){
+    if (!index) return;
+    const r = hole.getBoundingClientRect();
+    if(e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom){
+      if(index===6) $('scanImg').click(); else go(index+1);
+    }
+  };
+  window.addEventListener('keydown', function(e){
+    if (!active || !['Escape','ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.key==='Escape') finish(); else go(index+(e.key==='ArrowRight'?1:-1));
+  },true);
+  window.addEventListener('resize',place);
+  window.addEventListener('popstate',finish);
+  if (document.fonts) document.fonts.ready.then(place);
+  $('tourBtn').onclick = $('tourMenu').onclick = window.familyTour = start;
+  for (const storage of ['localStorage','sessionStorage']){
+    try { if (window[storage].getItem(key)) return; } catch(e) {}
+  }
+  start();
 })();
 </script>
 <script>// Анонс «Лица нашего рода»: бегущие ленты с фотографиями родных + призыв дополнять древо.
