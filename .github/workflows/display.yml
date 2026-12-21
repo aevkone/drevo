@@ -1,0 +1,16 @@
+name: Check mobile and desktop layout
+on:
+  push:
+    branches: [qa/mobile-edition-20261221]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install playwright==1.56.0
+      - run: python tools/check_display.py
