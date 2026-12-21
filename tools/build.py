@@ -93,6 +93,11 @@ def first_section():
     w, h = image_size(ROOT / f['img'])
     pts = f.get('poly') or (lambda x, y, bw, bh: [[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh]])(*f['box'])
     poly = ' '.join('%.1f,%.1f' % (px * w, py * h) for px, py in pts)
+    story = ''.join('<p class="fa-lead">%s</p>' % e(t) for t in f.get('continuation', []))
+    if f.get('family'):
+        people = ''.join('<button type="button" data-relative="%s"><small>%s</small>%s</button>' %
+                         (e(pid), e(role), e(name)) for pid, name, role in f['family'])
+        story += '<div class="family-three" role="group" aria-label="Семья в записи о крещении">%s</div>' % people
     return ('<section class="first-anc" id="firstAnc" aria-labelledby="faHead">\n'
             '  <h2 class="fa-head" id="faHead">%s</h2>\n'
             '  <figure class="fa-scan">\n'
@@ -105,7 +110,7 @@ def first_section():
             '  </div>\n</section>') % (
         e(f.get('head')), e(f['img']), e(f.get('scanTitle')), e(f['img']), w, h, e(f.get('alt')), w, h, poly,
         e(f.get('title')), e(f.get('lead')),
-        '    <p class="fa-src">%s</p>\n' % e(f['src']) if f.get('src') else '',
+        story + ('    <p class="fa-src">%s</p>\n' % e(f['src']) if f.get('src') else ''),
         '<button type="button" class="fa-go" data-line="%s">Показать на древе</button>' % e(f['line']) if f.get('line') else '')
 
 
@@ -125,11 +130,33 @@ def check_public_page(html):
             raise ValueError('Missing or invalid chronicle scan')
 
 
+def embed_previews(html):
+    """Inline only verified miniatures. The viewer keeps the original URL."""
+    import hashlib
+    catalog = json.loads((ROOT/'tools/previews.json').read_text(encoding='utf-8'))
+    for src, meta in catalog.items():
+        if hashlib.sha256((ROOT/src).read_bytes()).hexdigest() != meta['sha256']:
+            raise ValueError('Update web previews for '+src)
+        if not (ROOT/meta['preview']).is_file():
+            raise ValueError('Preview missing for '+src)
+    def replace(m):
+        tag = m.group()
+        path = re.search(r' (?:data-original|src)="(img/[^"]+)"', tag)
+        if not path or path[1] not in catalog:
+            return tag
+        src = path[1]
+        item = catalog[src]
+        tag = re.sub(r' (?:data-original|src|data-quick|loading|decoding)="[^"]*"', '', tag)
+        return tag[:-1] + ' data-original="%s" data-quick="%s" src="data:image/webp;base64,%s">' % (
+            src, item['preview'], item['tiny'])
+    return re.sub(r'<img\b[^>]*>', replace, html)
+
+
 def build():
     html = PAGE.read_bytes().decode('utf-8')
     a = html.index('<!--FIRST-->') + len('<!--FIRST-->')
     html = html[:a] + first_section() + html[html.index('<!--/FIRST-->', a):]
-    vals = {'FAMILY_BASE': base_for_page(), 'FAMILY_ENTRIES': load('entries.json', []),
+    vals = {'FAMILY_BASE': base_for_page(), 'FAMILY_ENTRIES': [e for e in load('entries.json', []) if e.get('kind') != 'story'],
             'FAMILY_SRC': load('src.json', {}), 'FAMILY_BIO': load('bio.json', {})}
     from public_view import edition
     vals['FAMILY_SRC'] = edition(vals['FAMILY_BASE'], vals['FAMILY_SRC'], vals['FAMILY_BIO'], load('first.json'), ROOT)
@@ -147,6 +174,7 @@ def build():
                   '<b id="fGens">%d</b> <span id="fGensWord">%s</span>' % (gens, gw), html, count=1)
     html = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content="[^"]*?)\d+ человека?, \d+ поколени[а-я]+',
                   lambda m: '%s%d %s, %d %s' % (m.group(1), people, pw, gens, gw), html)
+    html = embed_previews(html)
     check_public_page(html)
     PAGE.write_bytes(html.encode('utf-8'))
     print('index.html собран: %d %s, %d %s' % (people, pw, gens, gw))
@@ -156,7 +184,7 @@ def extract():
     html = PAGE.read_bytes().decode('utf-8')
     DATA.mkdir(exist_ok=True)
     for var, name in VARS.items():
-        if var in ('FAMILY_BASE', 'FAMILY_SRC'):
+        if var in ('FAMILY_BASE', 'FAMILY_SRC', 'FAMILY_ENTRIES'):
             continue  # base.json хранит больше, чем страница (подписи tag), его не перезаписываем
         a, b = locate(html, var)
         (DATA / name).write_text(json.dumps(json.loads(html[a:b]), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
