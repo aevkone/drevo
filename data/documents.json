@@ -10,11 +10,623 @@
  },
  {
   "people": [
+   "MSK",
+   "JSK",
+   "KSZ"
+  ],
+  "scan": "img/documents/vendziagola-1714-mathias.jpg",
+  "caption": "Крещение Мацея, сына Яна и Катажины · февраль 1714 года"
+ },
+ {
+  "people": [
+   "JSM",
+   "JSK",
+   "KSZ"
+  ],
+  "scan": "img/documents/vendziagola-1718-jan.jpg",
+  "caption": "Крещение Яна, сына Яна и Катажины · июнь 1718 года"
+ },
+ {
+  "people": [
+   "JSM",
+   "JSK"
+  ],
+  "scan": "img/documents/vendziagola-1720-jan.jpg",
+  "caption": "Смерть маленького Яна, сына Яна · 1720 год"
+ },
+ {
+  "people": [
+   "MSK",
+   "JSK",
+   "KSZ"
+  ],
+  "scan": "img/documents/vendziagola-1725-mathias.jpg",
+  "caption": "Смерть Мацея, сына Яна и Катажины · 9 апреля 1725 года"
+ },
+ {
+  "people": [
+   "AAS",
+   "TSK",
+   "TCH"
+  ],
+  "scan": "img/documents/vendziagola-1784-antoni.jpg",
+  "caption": "Крещение Антония Андрея, сына Томаша и Теофилы · ноябрь 1784 года · Запись № 59"
+ },
+ {
+  "people": [
+   "TSK",
+   "TCH"
+  ],
+  "scan": "img/documents/vendziagola-1784-marriage.jpg",
+  "caption": "Венчание Томаша и Теофилы · 11 января 1784 года"
+ },
+ {
+  "people": [
+   "OMS",
+   "TSK",
+   "TCH"
+  ],
+  "scan": "img/documents/vendziagola-1788-onufry.jpg",
+  "caption": "Крещение Онуфрия Матеуша, сына Томаша · 13 сентября 1788 года · Запись № 19"
+ },
+ {
+  "people": [
+   "VKS",
+   "TSK",
+   "TCH"
+  ],
+  "scan": "img/documents/vendziagola-1792-victoria.jpg",
+  "caption": "Крещение Виктории Катажины, дочери Томаша и Богумилы · 20 декабря 1792 года"
+ },
+ {
+  "people": [
+   "KMS",
+   "TSK",
+   "TCH"
+  ],
+  "scan": "img/documents/vendziagola-1794-kazimierz.jpg",
+  "caption": "Крещение Казимира Мацея, сына Томаша и Богумилы · февраль 1794 года"
+ },
+ {
+  "people": [
+   "BGS",
+   "AAS",
+   "BOF"
+  ],
+  "scan": "img/documents/vendziagola-1818-bogumila.jpg",
+  "caption": "Крещение Богумилы, дочери Антония и Богумилы · 7 апреля 1818 года · Запись № 25"
+ },
+ {
+  "people": [
+   "ALA",
+   "AAS",
+   "BOF"
+  ],
+  "scan": "img/documents/vendziagola-1821-aleksander.jpg",
+  "caption": "Крещение Александра Миколая, сына Антония и Богумилы · 4 декабря 1821 года · Запись № 83"
+ },
+ {
+  "people": [
+   "ATS",
+   "AAS",
+   "BOF"
+  ],
+  "scan": "img/documents/vendziagola-1825-antonina.jpg",
+  "caption": "Крещение Антонины Петронеллы, дочери Антония и Богумилы · 31 мая 1825 года · Запись № 71"
+ },
+ {
+  "people": [
+   "FAS",
+   "AAS",
+   "BOF"
+  ],
+  "scan": "img/documents/vendziagola-1827-felix.jpg",
+  "caption": "Крещение Феликса Антония, сына Антония и Богумилы · 10 мая 1827 года · Запись № 47"
+ },
+ {
+  "people": [
+   "AMK",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/bobty-1829-anna.jpg",
+  "caption": "Крещение Анны Магдалены, дочери Казимира и Леоноры · 26 декабря 1829 года · Запись № 78"
+ },
+ {
+  "people": [
+   "PUK",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/bobty-1832-paulina.jpg",
+  "caption": "Крещение Паулины, дочери Казимира и Элеоноры · 26 мая 1832 года · Запись № 45"
+ },
+ {
+  "people": [
+   "ANT",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/bobty-1834-antoni.jpg",
+  "caption": "Крещение Антония Эдварда, сына Казимира и Эльжбеты · 21 октября 1834 года · Запись № 82"
+ },
+ {
+  "people": [
+   "DSP",
+   "EDP"
+  ],
+  "scan": "img/documents/shaitanka-1836-marriage.jpg",
+  "caption": "Венчание Димитрия Постникова и Евдокии Дионисиевны · 26 октября 1836 года · Запись № 35"
+ },
+ {
+  "people": [
+   "MMK",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/bobty-1837-mateusz.jpg",
+  "caption": "Крещение Матеуша, сына Казимира и Леоноры Эльжбеты · 28 сентября 1837 года · Запись № 70"
+ },
+ {
+  "people": [
+   "YDP",
+   "DSP",
+   "EDP"
+  ],
+  "scan": "img/documents/shaitanka-1837-iakov.jpg",
+  "caption": "Рождение Иакова, сына Димитрия и Евдокии Постниковых · 17 октября 1837 года"
+ },
+ {
+  "people": [
+   "SDP",
+   "DSP",
+   "EDP"
+  ],
+  "scan": "img/documents/shaitanka-1839-stefan.jpg",
+  "caption": "Рождение Стефана, сына Димитрия и Евдокии Постниковых · 22 октября 1839 года · Запись № 82"
+ },
+ {
+  "people": [
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1840-franciszka.jpg",
+  "caption": "Крещение Францишки, дочери Николая и Барбары · 9 декабря 1840 года · Запись № 93"
+ },
+ {
+  "people": [
+   "EDP",
+   "DSP"
+  ],
+  "scan": "img/documents/shaitanka-1843-evdokia.jpg",
+  "caption": "Смерть Евдокии, жены Димитрия Постникова · январь 1843 года · Запись № 1"
+ },
+ {
+  "people": [
+   "ALA",
+   "AGN",
+   "AAS",
+   "BOF",
+   "AHN",
+   "THN"
+  ],
+  "scan": "img/documents/vendziagola-1848-marriage.jpg",
+  "caption": "Венчание Александра Скиргайло и Анели Ганусовской · 21 ноября 1848 года · Запись № 18"
+ },
+ {
+  "people": [
+   "PUK",
+   "AUR",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/vendziagola-1850-marriage.jpg",
+  "caption": "Венчание Августина Урбановича и Паулины Скиргайло · 19 февраля 1850 года · Запись № 7"
+ },
+ {
+  "people": [
+   "UMM",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1851-mauricy.jpg",
+  "caption": "Крещение Маврикия, сына Августина и Паулины · 19 сентября 1851 года · Запись № 92"
+ },
+ {
+  "people": [
+   "UAN",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1853-anna.jpg",
+  "caption": "Крещение Анны, дочери Августина и Паулины · 26 июля 1853 года · Запись № 54"
+ },
+ {
+  "people": [
+   "LDS",
+   "AGL",
+   "AAS",
+   "BOF"
+  ],
+  "scan": "img/documents/vendziagola-1853-marriage.jpg",
+  "caption": "Венчание Людвика Скиргайло и Антонины Ганусовской · 16 августа 1853 года · Запись № 17"
+ },
+ {
+  "people": [
+   "UAT",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1855-antoni.jpg",
+  "caption": "Крещение Антония, сына Августина и Паулины · 14 апреля 1855 года · Запись № 33"
+ },
+ {
+  "people": [
+   "UZO",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1857-zofia.jpg",
+  "caption": "Крещение Зофьи, дочери Августина и Паулины · 9 сентября 1857 года · Запись № 78"
+ },
+ {
+  "people": [
+   "AMK",
+   "FJK",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/vendziagola-1857-marriage.jpg",
+  "caption": "Венчание Феликса Янковского и Анны Скиргайло · 15 октября 1857 года · Запись № 26"
+ },
+ {
+  "people": [
+   "JMI",
+   "FJK",
+   "AMK"
+  ],
+  "scan": "img/documents/bobty-1858-michalina.jpg",
+  "caption": "Крещение Михалины, дочери Феликса и Анны · 18 сентября 1858 года · Запись № 88"
+ },
+ {
+  "people": [
+   "YDP",
+   "ETP"
+  ],
+  "scan": "img/documents/shaitanka-1858-marriage.jpg",
+  "caption": "Венчание Якова Постникова и Екатерины Терентьевны · 2 июля 1858 года · Запись № 35"
+ },
+ {
+  "people": [
+   "AYP",
+   "YDP",
+   "ETP",
+   "DSP"
+  ],
+  "scan": "img/documents/shaitanka-1859-anastasia.jpg",
+  "caption": "Рождение Анастасии, дочери Якова и Екатерины Постниковых · 27 октября 1859 года · Запись № 138"
+ },
+ {
+  "people": [
+   "JTE",
+   "FJK",
+   "AMK"
+  ],
+  "scan": "img/documents/bobty-1860-tekla.jpg",
+  "caption": "Крещение Текли, дочери Феликса и Анны · 29 сентября 1860 года · Запись № 91"
+ },
+ {
+  "people": [
+   "ANT",
+   "FPT",
+   "KZE",
+   "ELS"
+  ],
+  "scan": "img/documents/vendziagola-1860-marriage.jpg",
+  "caption": "Венчание Антона Скиргайло и Францишки Петрусевич · 2 февраля 1860 года · Запись № 14"
+ },
+ {
+  "people": [
+   "URI",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1861-hipolit.jpg",
+  "caption": "Крещение Ипполита, сына Августина и Паулины · 31 июля 1861 года · Запись № 79"
+ },
+ {
+  "people": [
    "OSA",
    "ANT",
    "FPT"
   ],
   "scan": "img/documents/bobty-1861.jpg",
   "caption": "Крещение Осипа · Бобты, 17 января 1861 года · Запись № 10"
+ },
+ {
+  "people": [
+   "AN2",
+   "ANT",
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1862-antoni.jpg",
+  "caption": "Крещение Антония, сына Антона и Францишки · 17 июня 1862 года · Запись № 55"
+ },
+ {
+  "people": [
+   "AN2",
+   "ANT",
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1862-death.jpg",
+  "caption": "Смерть младенца Антония, сына Антона и Францишки · 26 декабря 1862 года · Запись № 75"
+ },
+ {
+  "people": [
+   "KZA",
+   "ANT",
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1863-kazimira.jpg",
+  "caption": "Крещение Казимиры, дочери Антона и Францишки · 17 ноября 1863 года · Запись № 135"
+ },
+ {
+  "people": [
+   "UPA",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1863-paulina.jpg",
+  "caption": "Крещение Павлины, дочери Августина и Паулины · 1 сентября 1863 года · Запись № 116"
+ },
+ {
+  "people": [
+   "OYP",
+   "YDP",
+   "ETP"
+  ],
+  "scan": "img/documents/shaitanka-1864-olga.jpg",
+  "caption": "Рождение Ольги, дочери Якова и Екатерины Постниковых · 5 июля 1864 года · Запись № 65"
+ },
+ {
+  "people": [
+   "URI",
+   "UPA",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1865-deaths.jpg",
+  "caption": "Смерть Павлины и Ипполита Урбановичей · 5 и 10 марта 1865 года · Запись № 16 и 21"
+ },
+ {
+  "people": [
+   "UAL",
+   "AUR",
+   "PUK"
+  ],
+  "scan": "img/documents/bobty-1866-albina.jpg",
+  "caption": "Крещение Альбины, дочери Августина и Паулины · 4 марта 1866 года · Запись № 22"
+ },
+ {
+  "people": [
+   "ELS",
+   "KZE"
+  ],
+  "scan": "img/documents/bobty-1866-eleonora.jpg",
+  "caption": "Смерть Элеоноры, вдовы Казимира · 9 января 1866 года · Запись № 3"
+ },
+ {
+  "people": [
+   "AKP",
+   "YDP",
+   "ETP"
+  ],
+  "scan": "img/documents/shaitanka-1867-akilina.jpg",
+  "caption": "Рождение Акилины, дочери Якова и Екатерины Постниковых · 5 апреля 1867 года · Запись № 30"
+ },
+ {
+  "people": [
+   "IGA",
+   "FPT"
+  ],
+  "scan": "img/documents/bobty-1874-ignacy.jpg",
+  "caption": "Крещение Игнатия, сына Францишки · 28 февраля 1874 года · Запись № 35"
+ },
+ {
+  "people": [
+   "MYP",
+   "YDP"
+  ],
+  "scan": "img/documents/shaitanka-1876-mikhail.jpg",
+  "caption": "Смерть Михаила, сына Якова Постникова · 30 сентября 1876 года · Запись № 136"
+ },
+ {
+  "people": [
+   "VNK",
+   "ANE"
+  ],
+  "scan": "img/documents/shaitanka-1886-feodor.jpg",
+  "caption": "Рождение Феодора, сына Василия и Анны Кротиковых · 15 февраля 1886 года · Запись № 22"
+ },
+ {
+  "people": [
+   "ANT",
+   "FPT",
+   "OSA",
+   "IGA",
+   "KZA"
+  ],
+  "scan": "img/documents/bobty-1900-antoni.jpg",
+  "caption": "Смерть Антона Скиргайло, мужа Францишки · 12 февраля 1900 года · Запись № 29"
+ },
+ {
+  "people": [
+   "VPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1901-vasily.jpg",
+  "caption": "Рождение Василия, сына Петра и Евдокии Кротиковых · 20 марта 1901 года · Запись № 53"
+ },
+ {
+  "people": [
+   "EP1",
+   "ALB"
+  ],
+  "scan": "img/documents/shaitanka-1902-ekaterina.jpg",
+  "caption": "Смерть двухлетней Екатерины, дочери Александра Постникова · 2 октября 1902 года · Запись № 80"
+ },
+ {
+  "people": [
+   "NAP",
+   "ALB",
+   "ELN"
+  ],
+  "scan": "img/documents/shaitanka-1902-nikolai.jpg",
+  "caption": "Рождение Николая, сына Александра и Елены Постниковых · 28 июля 1902 года · Запись № 98"
+ },
+ {
+  "people": [
+   "OSA"
+  ],
+  "scan": "img/documents/register-1903.jpg",
+  "caption": "Печатная ведомость 1903 года · Осип Антонов Скиргайло из Антогинелей · Запись № 7690"
+ },
+ {
+  "people": [
+   "PPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1903-pavel.jpg",
+  "caption": "Рождение Павла, сына Петра и Евдокии Кротиковых · 10 марта 1903 года · Запись № 37"
+ },
+ {
+  "people": [
+   "BSK",
+   "IGA",
+   "JGD"
+  ],
+  "scan": "img/documents/bobty-1904-boleslaw.jpg",
+  "caption": "Крещение Болеслава, сына Игнатия и Юзефы · 4 августа 1904 года · Запись № 94"
+ },
+ {
+  "people": [
+   "RAI",
+   "ALB",
+   "ELN"
+  ],
+  "scan": "img/documents/shaitanka-1904-iraida.jpg",
+  "caption": "Рождение Ираиды, дочери Александра и Елены Постниковых · 27 февраля 1904 года · Запись № 24"
+ },
+ {
+  "people": [
+   "TPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1904-taisia.jpg",
+  "caption": "Рождение Таисии, дочери Петра и Евдокии Кротиковых · 27 сентября 1904 года · Запись № 121"
+ },
+ {
+  "people": [
+   "NPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1906-nikolai.jpg",
+  "caption": "Рождение Николая, сына Петра и Евдокии Кротиковых · 8 мая 1906 года · Запись № 69"
+ },
+ {
+  "people": [
+   "AGN",
+   "ALA"
+  ],
+  "scan": "img/documents/vendziagola-1906-anela.jpg",
+  "caption": "Смерть Анели, вдовы Александра · 18 июня 1906 года · Запись № 56"
+ },
+ {
+  "people": [
+   "OPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1907-olga.jpg",
+  "caption": "Рождение Ольги, дочери Петра и Евдокии Кротиковых · 27 июня 1907 года · Запись № 78"
+ },
+ {
+  "people": [
+   "MSK2",
+   "IGA",
+   "JGD"
+  ],
+  "scan": "img/documents/bobty-1909-mieczyslaw.jpg",
+  "caption": "Крещение Мечислава, сына Игнатия и Юзефы · 5 апреля 1909 года · Запись № 39"
+ },
+ {
+  "people": [
+   "ZPK",
+   "PVK",
+   "EPZ"
+  ],
+  "scan": "img/documents/shaitanka-1909-zoya.jpg",
+  "caption": "Рождение Зои, дочери Петра и Евдокии Кротиковых · 9 ноября 1909 года · Запись № 138"
+ },
+ {
+  "people": [
+   "ALA",
+   "AGN"
+  ],
+  "scan": "img/documents/vendziagola-1909-aleksander.jpg",
+  "caption": "Смерть Александра Скиргайло, вдовца Анели · 26 апреля 1909 года · Запись № 30"
+ },
+ {
+  "people": [
+   "IKR",
+   "PVK",
+   "EPZ",
+   "PPK"
+  ],
+  "scan": "img/documents/shaitanka-1913-ioann.jpg",
+  "caption": "Рождение Иоанна, сына Петра и Евдокии Кротиковых · 29 октября 1913 года · Запись № 138"
+ },
+ {
+  "people": [
+   "FPT",
+   "MKI",
+   "ANT",
+   "OSA",
+   "IGA",
+   "KZA"
+  ],
+  "scan": "img/documents/bobty-1914-franciszka.jpg",
+  "caption": "Смерть Францишки, вдовы Антона · 17 ноября 1914 года · Запись № 74"
+ },
+ {
+  "people": [
+   "SPK",
+   "PVK"
+  ],
+  "scan": "img/documents/shaitanka-1919-stefan.jpg",
+  "caption": "Смерть младенца Стефана, сына Петра Кротикова · 1919 год · Запись № 50"
+ },
+ {
+  "people": [
+   "BSK",
+   "FGN",
+   "IGA",
+   "JGD"
+  ],
+  "scan": "img/documents/vendziagola-1935-marriage.jpg",
+  "caption": "Венчание Болеслава Скиргайло и Фелицианы · 3 июля 1935 года · Запись № 21"
+ },
+ {
+  "people": [
+   "JGD",
+   "IGA",
+   "BSK",
+   "MSK2"
+  ],
+  "scan": "img/documents/vendziagola-1937-jozefa.jpg",
+  "caption": "Смерть Юзефы, вдовы Игнатия · 4 февраля 1937 года · Запись № 7"
  }
 ]
