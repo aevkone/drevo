@@ -10,8 +10,8 @@ with sync_playwright() as pw:
         p.on("pageerror",lambda e: errors.append(type(e).__name__))
         p.route('https://**',lambda route: route.continue_() if urlparse(route.request.url).netloc=='aevkone.github.io' else route.abort())
         for attempt in range(10):
-            response=p.goto("https://aevkone.github.io/drevo/?check=d7c7ac9-"+str(attempt),timeout=45000)
-            if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive') && document.querySelector('#tourMenu')!==null"):
+            response=p.goto("https://aevkone.github.io/drevo/?check=661643c-"+str(attempt),timeout=45000)
+            if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive') && document.querySelector('.family-three')!==null"):
                 break
             time.sleep(8)
         else:
@@ -21,6 +21,11 @@ with sync_playwright() as pw:
         p.wait_for_timeout(650)
         if w in (375,430): p.emulate_media(color_scheme='dark')
         p.set_default_timeout(12000)
+        assert not p.locator('#memories,#feed,[href="#memories"],#pMemH').count()
+        assert p.locator('.story-dates').count()==4
+        p.wait_for_function('Array.from(document.querySelectorAll("img[data-quick]")).every(a=>a.complete&&a.naturalWidth>=700)')
+        assert p.locator("img[data-quick]").count()==8
+        print(w, "8 clear images",p.evaluate('performance.getEntriesByType("resource").filter(r=>r.name.includes("/img/")).reduce((x,r)=>x+r.encodedBodySize,0)'),flush=True)
         p.wait_for_selector('#tourClose:visible')
         assert p.locator('#tourNext').is_visible()
         assert p.locator('a[href^="http"]').count()==0
@@ -71,6 +76,17 @@ with sync_playwright() as pw:
                 assert p.locator('#scanImg.zoom').count()==1
                 press('#scanClose')
         print(w,'5 documents passed',flush=True)
+        if w in (390,1440):
+            press('#faImg')
+            p.wait_for_function("document.querySelector('#scanImg').dataset.quality==='full'")
+            press('#scanClose')
+            for pid in ['PSK','JIB','ESK']:
+                press('[data-relative="'+pid+'"]')
+                p.wait_for_selector('#panel.open')
+                assert p.locator('#pName').text_content()==p.evaluate('pid=>FAMILY_PEOPLE[pid].name',pid)
+                press('#panelClose')
+                p.wait_for_selector('#panel.open',state='detached')
+            print(w,'first record and family diagram passed',flush=True)
         result=p.evaluate("""() => {
           const ids=Object.keys(FAMILY_BASE.P), nodes=document.querySelectorAll('#canvas .node[data-pid]'), rects=[], invalid=[];
           const widths=[document.documentElement.scrollWidth,innerWidth];
@@ -125,3 +141,36 @@ with sync_playwright() as pw:
             assert count==result["expected"] and not errors
         p.close()
     browser.close()
+
+    # A cold launch with image requests failing must still paint each original miniature.
+    def blocked_images(engine,name):
+        for width in [390,1440]:
+            page=engine.new_page(viewport={"width":width,"height":844},reduced_motion="reduce")
+            page.set_default_timeout(12000)
+            errors=[]
+            page.on("pageerror",lambda e: errors.append(str(e)))
+            page.route("https://**",lambda r: r.abort() if "/img/" in r.request.url or urlparse(r.request.url).netloc!="aevkone.github.io" else r.continue_())
+            page.goto("https://aevkone.github.io/drevo/?check=cold661643c",wait_until="domcontentloaded",timeout=45000)
+            page.locator("#tourClose").click()
+            page.wait_for_function('document.querySelectorAll("img[data-quick]").length===8 && Array.from(document.querySelectorAll("img[data-quick]")).every(a=>a.complete&&a.naturalWidth>150)')
+            for year in ['1908','1861','1699','1945']:
+                page.locator(".years button",has_text=year).click()
+                img=page.locator('article:not([hidden]) .doc-detail img')
+                assert img.is_visible() and img.evaluate("a=>a.naturalWidth>150 && a.src.startsWith('data:image/')")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.locator("#faImg").click()
+            page.wait_for_selector("#scanRetry:visible")
+            assert page.locator("#scanImg").evaluate("a=>a.naturalWidth>150")
+            page.unroute("https://**")
+            page.locator("#scanRetry").click()
+            page.wait_for_function("document.querySelector('#scanImg').dataset.quality==='full'")
+            page.locator('#scanClose').click()
+            print(name,width,'network blocked, inline pictures and retry passed',errors,flush=True)
+            assert not errors
+            page.close()
+    with pw.chromium.launch(executable_path=shutil.which("google-chrome")) as chrome:
+        blocked_images(chrome,"Chromium")
+    import subprocess,sys
+    subprocess.run([sys.executable,'-m','playwright','install','--with-deps','webkit'],check=True)
+    with pw.webkit.launch() as safari_engine:
+        blocked_images(safari_engine,"WebKit")
