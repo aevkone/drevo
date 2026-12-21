@@ -1,0 +1,14 @@
+# Only the public edition belongs on Pages.
+exclude:
+  - data
+  - tools
+  - research
+  - HANDOFF.md
+  - PLAN-SKIRGAILO.md
+  - README.md
+  - CLAUDE.md
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
