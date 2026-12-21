@@ -10,9 +10,10 @@ with sync_playwright() as pw:
         p.on("pageerror",lambda e: errors.append(type(e).__name__))
         p.route('https://**',lambda route: route.continue_() if urlparse(route.request.url).netloc=='aevkone.github.io' else route.abort())
         for attempt in range(10):
-            response=p.goto("https://aevkone.github.io/drevo/?check=661643c-"+str(attempt),timeout=45000)
+            response=p.goto("https://aevkone.github.io/drevo/?check=ca8a951-v2-"+str(attempt),timeout=45000)
             if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive') && document.querySelector('.family-three')!==null"):
                 break
+            p.evaluate('localStorage.clear();sessionStorage.clear()')
             time.sleep(8)
         else:
             raise RuntimeError('New publication has not reached the test location')
@@ -26,6 +27,7 @@ with sync_playwright() as pw:
         p.wait_for_function('Array.from(document.querySelectorAll("img[data-quick]")).every(a=>a.complete&&a.naturalWidth>=700)')
         assert p.locator("img[data-quick]").count()==8
         print(w, "8 clear images",p.evaluate('performance.getEntriesByType("resource").filter(r=>r.name.includes("/img/")).reduce((x,r)=>x+r.encodedBodySize,0)'),flush=True)
+        print('first visit',attempt,errors,p.locator('#tourClose').count(),p.evaluate("!!localStorage.getItem('drevo.skirgailo.tourSeen')"),flush=True)
         p.wait_for_selector('#tourClose:visible')
         assert p.locator('#tourNext').is_visible()
         assert p.locator('a[href^="http"]').count()==0
