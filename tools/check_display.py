@@ -12,6 +12,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('#canvas .node[data-pid]',timeout=8000)
         p.evaluate("document.fonts.ready")
         p.wait_for_timeout(650)
+        if w in (375,430): p.emulate_media(color_scheme='dark')
         result=p.evaluate("""() => {
           const ids=Object.keys(FAMILY_BASE.P), nodes=document.querySelectorAll('#canvas .node[data-pid]'), rects=[], invalid=[];
           const widths=[document.documentElement.scrollWidth,innerWidth];
@@ -54,7 +55,7 @@ with sync_playwright() as pw:
               for (let node of document.querySelectorAll('#canvas .node[data-pid]')){
                 const id=node.dataset.pid;
                 node.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-                if ((document.querySelector('#pBio .p-bio-t')?.textContent||'')!==(FAMILY_BIO[id]||'')) throw Error('Biography missing');
+                if ((document.querySelector('#pBio .p-bio-t')?.textContent||'')!==(FAMILY_BIO[id]||'').trim()) throw Error('Biography missing');
                 if (!!document.querySelector('#pDocs a')!==!!FAMILY_SRC[id].scan) throw Error('Attachment mismatch');
                 if (document.querySelector('.panel-box').scrollWidth>document.querySelector('.panel-box').clientWidth+2) throw Error('Panel overflow');
                 if (document.querySelector('#panel.open') && document.querySelector('#pName').textContent===FAMILY_PEOPLE[id].name) n++;
