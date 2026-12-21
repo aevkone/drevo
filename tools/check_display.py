@@ -1,4 +1,5 @@
-from pathlib import Path
+from urllib.parse import urlparse
+import time
 from playwright.sync_api import sync_playwright
 import shutil
 with sync_playwright() as pw:
@@ -7,8 +8,14 @@ with sync_playwright() as pw:
         p = browser.new_page(viewport={"width":w,"height":850},has_touch=w<800,is_mobile=w<800,reduced_motion="reduce")
         errors=[]
         p.on("pageerror",lambda e: errors.append(type(e).__name__))
-        p.route('https://**',lambda route: route.abort())
-        p.goto(Path('tests/synthetic.html').resolve().as_uri())
+        p.route('https://**',lambda route: route.continue_() if urlparse(route.request.url).netloc=='aevkone.github.io' else route.abort())
+        for attempt in range(10):
+            response=p.goto("https://aevkone.github.io/drevo/?check=66b8ce4-"+str(attempt),timeout=45000)
+            if response.status==200 and p.evaluate("Object.keys(window.FAMILY_BIO||{}).length===159 && !document.querySelector('#archive')"):
+                break
+            time.sleep(8)
+        else:
+            raise RuntimeError('New publication has not reached the test location')
         p.wait_for_selector('#canvas .node[data-pid]',timeout=8000)
         p.evaluate("document.fonts.ready")
         p.wait_for_timeout(650)
@@ -27,8 +34,8 @@ with sync_playwright() as pw:
         for selector in ['.opening h1','.doors','.folio nav','#facts']:
             assert p.locator(selector).evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'), selector
         if w in (390,1440):
-            p.set_default_timeout(6000)
-            card=p.locator('#canvas .node[data-pid="sample34"] .card').first
+            p.set_default_timeout(15000)
+            card=p.locator('#canvas .node[data-pid="ESK"] .card').first
             if w==390: card.tap()
             else: card.click()
             p.wait_for_selector('#panel.open')
@@ -55,8 +62,8 @@ with sync_playwright() as pw:
               for (let node of document.querySelectorAll('#canvas .node[data-pid]')){
                 const id=node.dataset.pid;
                 node.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-                if ((document.querySelector('#pBio .p-bio-t')?.textContent||'')!==(FAMILY_BIO[id]||'').trim()) throw Error('Biography missing');
-                if (!!document.querySelector('#pDocs a')!==!!FAMILY_SRC[id].scan) throw Error('Attachment mismatch');
+                if (!FAMILY_BIO[id] || (document.querySelector('#pBio .p-bio-t')?.textContent||'')!==(FAMILY_BIO[id]||'').trim()) throw Error('Biography missing');
+                if (!!document.querySelector('#pDocs a')!==!!FAMILY_SRC[id].scans?.length) throw Error('Attachment mismatch');
                 if (document.querySelector('.panel-box').scrollWidth>document.querySelector('.panel-box').clientWidth+2) throw Error('Panel overflow');
                 if (document.querySelector('#panel.open') && document.querySelector('#pName').textContent===FAMILY_PEOPLE[id].name) n++;
                 window.dispatchEvent(new PopStateEvent('popstate'));
